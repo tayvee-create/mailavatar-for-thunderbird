@@ -92,3 +92,11 @@ Thunderbird 145 introduced stricter Content Security Policy that broke data URL 
 - Tests located in `test/src/`
 - Run with `npm test`
 - Tests cover Author parsing, MailService, and RecipientInitial logic
+
+## Other documentation
+
+- For Javascript conventions, see @.cursor/rules/javascript-conventions.mdc
+- For localization conventions, see @.cursor/rules/localization.mdc
+- For provider implementation, see @.cursor/rules/provider-implementation.mdc
+- For testing conventions, see @.cursor/rules/testing.mdc
+- For Thunderbird APIs, see @.cursor/rules/thunderbird-apis.mdc
