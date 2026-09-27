@@ -1,6 +1,6 @@
-# Privacy Policy — Better Profile Pictures
+# Privacy Policy — Auto Profile Picture
 
-Better Profile Pictures shows a picture next to each message in Thunderbird:
+Auto Profile Picture shows a picture next to each message in Thunderbird:
 the sender's photo, their organisation's logo, or their initials. This policy
 describes every piece of data the add-on reads, stores and sends to find those
 pictures.
@@ -78,5 +78,6 @@ Removing the add-on deletes its settings and cache.
 
 ## Contact
 
-Sergio Hernández (Kalos Tech) — sergio.hernandez@kalostech.es
-Source code: https://github.com/El-Mundos/thunderbird-better-profile-pictures
+Noam SCHMITT
+Source code: https://github.com/noam-sc/thunderbird-auto-profile-picture
+Website: https://astucesweb.fr/projets/auto-profile-picture/

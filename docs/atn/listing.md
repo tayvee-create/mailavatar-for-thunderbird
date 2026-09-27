@@ -5,7 +5,7 @@ of `PRIVACY.md` (ATN does not accept a link).
 
 ## Name
 
-Better Profile Pictures
+Auto Profile Picture
 
 ## Summary (250 characters max)
 
@@ -19,7 +19,7 @@ Message and News Reading · Appearance
 
 ## Description
 
-Better Profile Pictures puts a face next to your mail: in the message header
+Auto Profile Picture puts a face next to your mail: in the message header
 and, if you like, in the message list, in both the table and the cards view.
 
 **Where the pictures come from**
@@ -49,6 +49,6 @@ or hide it.
 **Also:** circle, rounded or square avatars; configurable cache lifetimes;
 optional photos for newly created contacts.
 
-Better Profile Pictures started as a fork of Auto Profile Picture by Noam
-SCHMITT, whose work it builds on under the Mozilla Public License 2.0.
-Source code: https://github.com/El-Mundos/thunderbird-better-profile-pictures
+Special thanks to Sergio Hernández (El-Mundos) and Clément Gayot for their
+contributions to the 2.6.0 overhaul.
+Source code: https://github.com/noam-sc/thunderbird-auto-profile-picture

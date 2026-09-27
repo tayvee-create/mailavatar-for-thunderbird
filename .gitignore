@@ -4,3 +4,4 @@
 pico.css
 node_modules/
 dist/
+*.zip

@@ -6,14 +6,13 @@ Paste into "Notes to Reviewer" on upload.
 
 Hello, and thanks for reviewing.
 
-**What it is.** Better Profile Pictures shows a picture for each sender in the
-message header and in the message list (table and cards views). It is a fork
-of Auto Profile Picture by Noam SCHMITT (MPL-2.0), with its own name and ID
-(`better-profile-pictures@kalostech.es`). The code differs substantially: a
+**What it is.** Auto Profile Picture shows a picture for each sender in the
+message header and in the message list (table and cards views). Version 2.6.0
+introduces a major performance overhaul and security upgrade, incorporating
+work from Sergio Hernández (El-Mundos) and Clément Gayot. The upgrade adds a
 viewport-only rendering pipeline for large folders, a configurable provider
 chain with privacy modes, per-sender rules, a new settings page, and security
-hardening (below). The original author was informed before this submission;
-the original add-on remains listed and maintained separately.
+hardening (below).
 
 **Why an Experiment API.** `api/headerApi.js` exists because no WebExtension
 API can draw into the message list rows or add an image to the message header
@@ -61,14 +60,13 @@ official unminified ICAL.js 2.2.1 build, unmodified. The package is the
 repository's tracked files minus development-only paths (see
 `.gitattributes`), built with:
 
-    git clone https://github.com/El-Mundos/thunderbird-better-profile-pictures
-    cd thunderbird-better-profile-pictures
-    git checkout v2.6.0
-    git archive --format=zip -o better_profile_pictures-2.6.0.xpi v2.6.0
+    git clone https://github.com/noam-sc/thunderbird-auto-profile-picture
+    cd thunderbird-auto-profile-picture
+    git archive --format=zip -o auto-profile-picture-2.6.0.xpi HEAD
 
 **Testing.** Install, open any folder with a few hundred messages: pictures
 appear in the list and in the header. Settings are under the add-on's Options.
 Mail from a bank or large company usually shows its BIMI logo. Switching the
 privacy mode to Strict stops all network requests.
 
-Contact: sergio.hernandez@kalostech.es
+Contact: Noam SCHMITT (https://astucesweb.fr/projets/auto-profile-picture/)

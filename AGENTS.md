@@ -10,52 +10,53 @@ This is a Mozilla Thunderbird extension that automatically fetches and displays 
 
 ### Entry Points
 
-- [background.js](mdc:src/background.js) - Main extension entry point, initializes all services
-- [manifest.json](mdc:src/manifest.json) - Extension manifest (version 2.4.0+, requires TB 112.0+)
+- [background.js](mdc:background.js) - Main extension entry point, initializes all services
+- [manifest.json](mdc:manifest.json) - Extension manifest (version 2.6.0+, requires TB 128.0+)
 
-### Service Layer (`src/src/`)
+### Service Layer (`src/`)
 
 Core services follow a single-responsibility pattern:
 
-- [AvatarService.js](mdc:src/src/AvatarService.js) - Manages avatar URLs with session caching
-- [ProfilePictureFetcher.js](mdc:src/src/ProfilePictureFetcher.js) - Fetches avatars using provider strategies
-- [MailService.js](mdc:src/src/MailService.js) - Handles email-related operations
-- [ContactsService.js](mdc:src/src/ContactsService.js) - Manages Thunderbird contacts integration
-- [MessagesService.js](mdc:src/src/MessagesService.js) - Processes email messages
-- [CacheStorage.js](mdc:src/src/CacheStorage.js) - Persistent storage management using browser.storage
-- [ImageConverter.js](mdc:src/src/ImageConverter.js) - Converts images to data URLs
-- [Author.js](mdc:src/src/Author.js) - Represents email author with parsing utilities
-- [RecipientInitial.js](mdc:src/src/RecipientInitial.js) - Generates initials when no avatar available
+- [AvatarService.js](mdc:src/AvatarService.js) - Manages avatar URLs with session caching and fast paint resolution
+- [ProfilePictureFetcher.js](mdc:src/ProfilePictureFetcher.js) - Fetches avatars using provider strategies and privacy modes
+- [DomainLookups.js](mdc:src/DomainLookups.js) - Coordinates shared domain lookups and deduplication
+- [DomainOverrides.js](mdc:src/DomainOverrides.js) - Manages per-sender / domain rules (pinning/hiding)
+- [MailService.js](mdc:src/MailService.js) - Handles email-related operations and alias unmasking
+- [ContactsService.js](mdc:src/ContactsService.js) - Manages Thunderbird contacts integration
+- [MessagesService.js](mdc:src/MessagesService.js) - Processes viewport-only message list rows
+- [CacheStorage.js](mdc:src/CacheStorage.js) - Persistent storage management with TTL expiry
+- [ImageConverter.js](mdc:src/ImageConverter.js) - Converts and rasterizes images (including SVGs) to data URLs
+- [Author.js](mdc:src/Author.js) - Represents email author with parsing and memoization
+- [RecipientInitial.js](mdc:src/RecipientInitial.js) - Generates initials and deterministic colors
 
-### Provider Pattern (`src/providers/`)
+### Provider Pattern (`providers/`)
 
-Avatar providers implement the [Provider.js](mdc:src/providers/Provider.js) base class:
+Avatar providers implement the [Provider.js](mdc:providers/Provider.js) base class:
 
-- [ProviderFactory.js](mdc:src/providers/ProviderFactory.js) - Creates provider instances based on settings
+- [registry.js](mdc:providers/registry.js) - Defines provider configurations, privacy levels, and defaults
+- [ProviderFactory.js](mdc:providers/ProviderFactory.js) - Creates provider instances based on settings
 - Each provider (Gravatar, Google, BIMI, etc.) implements `async getUrl(author)`
 - Providers have a `scope` property: `Scope.DOMAIN` or `Scope.EMAIL`
 
-### Strategy Pattern (`src/src/strategies/`)
+### Strategy Pattern (`src/strategies/`)
 
 Multiple strategies for avatar fetching:
 
-- [AvatarStrategy.js](mdc:src/src/strategies/AvatarStrategy.js) - Base strategy class
-- [CacheStrategy.js](mdc:src/src/strategies/CacheStrategy.js) - Check cache first
-- [ContactsStrategy.js](mdc:src/src/strategies/ContactsStrategy.js) - Check Thunderbird contacts
-- [OnlineStrategy.js](mdc:src/src/strategies/OnlineStrategy.js) - Fetch from providers
-- [VoidStrategy.js](mdc:src/src/strategies/VoidStrategy.js) - Fallback to initials
+- [AvatarStrategy.js](mdc:src/strategies/AvatarStrategy.js) - Base strategy class
+- [CacheStrategy.js](mdc:src/strategies/CacheStrategy.js) - Check cache first
+- [ContactsStrategy.js](mdc:src/strategies/ContactsStrategy.js) - Check Thunderbird contacts
+- [OnlineStrategy.js](mdc:src/strategies/OnlineStrategy.js) - Fetch from providers according to privacy mode
 
-### Experiment API (`src/api/`)
+### Experiment API (`api/`)
 
-- [headerApi.js](mdc:src/api/headerApi.js) - Custom WebExtension API for UI modifications
-- [headerApi.json](mdc:src/api/headerApi.json) - API schema definition
-- Handles rendering avatars in mail headers, inbox list, and conversation views
+- [headerApi.js](mdc:api/headerApi.js) - Custom WebExtension API for UI modifications (viewport-only rendering, canvas fallback, header injection)
+- [headerApi.json](mdc:api/headerApi.json) - API schema definition
 
-### Settings Management (`src/settings/`)
+### Settings Management (`settings/`)
 
-- [SettingsManager.js](mdc:src/settings/SettingsManager.js) - Manages extension settings
-- [defaultSettings.js](mdc:src/settings/defaultSettings.js) - Default configuration values
-- [options/](mdc:src/settings/options/) - Settings UI (HTML/JS/CSS)
+- [SettingsManager.js](mdc:settings/SettingsManager.js) - Manages extension settings
+- [defaultSettings.js](mdc:settings/defaultSettings.js) - Default configuration values
+- [options/](mdc:settings/options/) - Settings UI (HTML/JS/CSS)
 
 ## Thunderbird Version Compatibility
 

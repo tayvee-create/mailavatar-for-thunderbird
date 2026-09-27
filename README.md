@@ -1,25 +1,14 @@
-# Better Profile Pictures
+# Auto Profile Picture
 
-A Thunderbird add-on that shows a picture for every sender — in the message
-header, and optionally in the inbox list.
+A Thunderbird add-on that automatically fetches and displays profile pictures for email senders — in the message header, and optionally in the inbox list.
 
-It is a fork of [Auto Profile Picture][upstream] 2.5.1 by Noam SCHMITT, rebuilt
-around two things the original struggled with: **speed on large folders**, and
-**control over what gets sent to third parties** when a picture is looked up
-online.
+## Overview
 
-[upstream]: https://astucesweb.fr/projets/auto-profile-picture/
+Auto Profile Picture puts a face next to your mail: the sender's contact photo, their organisation's verified BIMI logo, an avatar from Gravatar, or cleanly styled initials.
 
-## Why this fork exists
+Version 2.6.0 introduces a massive overhaul focused on **speed on large folders**, **fine-grained privacy controls**, and **customization**.
 
-The original add-on is a good idea with a performance problem: it re-scanned
-the whole inbox list on every message open, walked rows without a ceiling, and
-re-resolved the same correspondent repeatedly. On a folder with a few thousand
-messages that turns into a visibly unresponsive Thunderbird.
-
-Noam's repository went offline while his GitHub account was suspended, so the
-fixes had nowhere to go upstream. He was told about the fork before it was
-published, and would like the fixes to reach the official add-on too.
+Special thanks to **[Sergio Hernández (El-Mundos)](https://github.com/El-Mundos)** and **[Clément Gayot](https://github.com/clement-gayot)** whose work on [thunderbird-better-profile-pictures](https://github.com/El-Mundos/thunderbird-better-profile-pictures) contributed the viewport-rendering engine, privacy pipeline, SVG rasterization, and settings redesign.
 
 ## What changed
 
@@ -50,36 +39,23 @@ published, and would like the fixes to reach the official add-on too.
 - Picture shape and initials colour.
 - A rebuilt settings page.
 
-## Install
+## Install & Build
 
-No signed release is published yet. Build the `.xpi` yourself:
+Build the `.xpi` package yourself:
 
 ```bash
-git clone https://github.com/El-Mundos/thunderbird-better-profile-pictures
-cd thunderbird-better-profile-pictures
-git archive --format=zip -o better_profile_pictures.xpi HEAD
+git clone https://github.com/noam-sc/thunderbird-auto-profile-picture
+cd thunderbird-auto-profile-picture
+git archive --format=zip -o auto-profile-picture.xpi HEAD
 ```
 
-In Thunderbird, go to **Add-ons and Themes → the gear icon → Install Add-on
-From File**, and pick `better_profile_pictures.xpi`.
+In Thunderbird, go to **Add-ons and Themes → the gear icon → Install Add-on From File**, and select `auto-profile-picture.xpi`.
 
-The package is the committed tree minus the repository's own tooling, tests
-and docs, which `.gitattributes` marks `export-ignore`. Every entry carries the
-commit's timestamp, so building the same commit twice gives the same file.
+The package is built from git tracked files minus development tooling and tests declared with `export-ignore` in `.gitattributes`. Every entry carries the commit's timestamp, making builds reproducible.
 
-Settings and cache do not carry over from the original — this is a separate
-add-on with its own ID, so it installs alongside rather than upgrading.
+### Compatibility
 
-Running it next to the original Auto Profile Picture no longer breaks anything:
-every class, dataset key and element id is namespaced, so neither add-on
-matches or removes the other's elements. You will still get two avatars in the
-same place, because both insert into Thunderbird's own `.recipient-avatar`
-container, so removing the original is still the sensible thing to do.
-
-Requires Thunderbird 128 or later, and is capped at 157 because experiment APIs
-track Thunderbird's internals and break on its release cycle. 157 is the newest
-version upstream 2.5.1 was published for; 128 is the first ESR whose engine
-supports the CSS `:has()` the cards-view layout relies on.
+Requires Thunderbird 128 or later (up to 157). Supports both table and card views.
 
 ## Provenance
 

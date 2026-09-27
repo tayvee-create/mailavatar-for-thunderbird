@@ -7,17 +7,23 @@
 
 ## 2.6.0 - 2026-09-27
 
-First release as Better Profile Pictures, a fork with its own add-on ID: it
-installs alongside Auto Profile Picture rather than upgrading it.
+Major performance overhaul, security hardening, and feature upgrade integrating
+improvements from Sergio Hernández (El-Mundos) and Clément Gayot.
+
+Special thanks to [Sergio Hernández (El-Mundos)](https://github.com/El-Mundos) and
+[Clément Gayot](https://github.com/clement-gayot) for their substantial contributions.
 
 ### Added
 
 - Configurable provider chain: choose which sources are tried, and in what order
-- Privacy modes for online lookups
+- Privacy modes for online lookups (Off, Balanced, Strict)
 - Per-sender rules to pin a specific picture or hide one entirely
 - User-set cache lifetimes, for both found and not-found pictures
-- Avatar shape and initials colour settings
-- Rebuilt settings page
+- Avatar shape (circle, rounded square, square) and initials colour settings
+- Rebuilt settings page around grouped rows
+- Viewport-only rendering pipeline for large folders
+- SVG avatar rasterization before insertion into chrome documents to safeguard against malicious SVG payloads
+- Hardened BIMI logo fetches and validation
 
 ### Changed
 
@@ -29,7 +35,7 @@ installs alongside Auto Profile Picture rather than upgrading it.
 - The same address shown under different names is looked up once
 - Cached pictures and not-found markers expire after a set time
 - Libravatar and the favicon-webpage fallback are no longer in the default lookup chains
-- Classes, dataset keys and element ids are namespaced, so the add-on can run next to Auto Profile Picture
+- Classes, dataset keys and element ids are properly scoped and protected against DOM mutation conflicts
 - Compatible with Thunderbird 128 to 157
 
 ### Fixed

@@ -13,3 +13,8 @@ test/ export-ignore
 images/*.webp export-ignore
 PRIVACY.md export-ignore
 docs/ export-ignore
+AGENTS.md export-ignore
+VENDOR.md export-ignore
+src/VENDOR.md export-ignore
+.github/ export-ignore
+.cursor/ export-ignore

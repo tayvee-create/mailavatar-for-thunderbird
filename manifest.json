@@ -3,8 +3,8 @@
   "name": "__MSG_extensionName__",
   "version": "2.6.0",
   "description": "__MSG_extensionDescription__",
-  "author": "Kalos Tech",
-  "homepage_url": "https://kalostech.es/",
+  "author": "Noam SCHMITT",
+  "homepage_url": "https://astucesweb.fr/projets/auto-profile-picture/",
   "icons": {
     "128": "images/icon.svg",
     "96": "images/icon.svg",
@@ -48,7 +48,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "better-profile-pictures@kalostech.es",
+      "id": "autoprofilepicture@astucesweb.fr",
       "strict_min_version": "128.0",
       "strict_max_version": "157.*"
     }
