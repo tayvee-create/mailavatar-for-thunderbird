@@ -1,86 +1,111 @@
-# Auto Profile Picture
+<div align="center">
+<a href="https://addons.thunderbird.net/thunderbird/addon/auto-profile-picture/">
+<img src="images/icon.svg" alt="Logo" width="80" height="80">
+</a>
+<h3 align="center">Auto Profile Picture</h3>
+<h4 align="center">Mozilla Thunderbird Add-on</h4>
+<p align="center">
+Upgrade your Thunderbird experience with intelligent sender visualization that transforms how you identify and manage emails.
+<br/>
+<br/>
+<a href="https://addons.thunderbird.net/thunderbird/addon/auto-profile-picture/"><strong>Install on the official Thunderbird add-ons website »</strong></a>
+</p>
+</div>
 
-A Thunderbird add-on that automatically fetches and displays profile pictures for email senders — in the message header, and optionally in the inbox list.
+![Daily users](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Faddons.thunderbird.net%2Fapi%2Fv4%2Faddons%2Faddon%2Fauto-profile-picture%2F&query=%24.average_daily_users&label=daily%20users&color=%2300b294&cacheSeconds=604800&logo=thunderbird&logoColor=%23ffffff)
+![Latest version on the Thunderbird marketplace](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Faddons.thunderbird.net%2Fapi%2Fv4%2Faddons%2Faddon%2Fauto-profile-picture%2F&query=%24.current_version.version&label=latest%20version&logo=thunderbird&logoColor=%23ffffff)
+![GitHub Release](https://img.shields.io/github/v/release/noam-sc/thunderbird-auto-profile-picture?label=github%20release&logo=github)
 
-## Overview
+## About The Extension
 
-Auto Profile Picture puts a face next to your mail: the sender's contact photo, their organisation's verified BIMI logo, an avatar from Gravatar, or cleanly styled initials.
+![Preview in message header](images/screen.webp)
 
-Version 2.6.0 introduces a massive overhaul focused on **speed on large folders**, **fine-grained privacy controls**, and **customization**.
+Upgrade your inbox with clearer, more recognizable sender visuals — making email management smoother and more intuitive.
 
-Special thanks to **[Sergio Hernández (El-Mundos)](https://github.com/El-Mundos)** and **[Clément Gayot](https://github.com/clement-gayot)** whose work on [thunderbird-better-profile-pictures](https://github.com/El-Mundos/thunderbird-better-profile-pictures) contributed the viewport-rendering engine, privacy pipeline, SVG rasterization, and settings redesign.
+- **Automated Profile Images**: Replaces default grey sender icons with their **company logos**, **Gravatar avatars**, or styled initials for a cleaner, more organized inbox. 🏢
+- **High Performance on Large Folders**: Viewport-only rendering pipeline with memoized lookups and shared domain queries ensures smooth scrolling on folders with thousands of messages. ⚡
+- **Privacy Controls**: Choose which online sources to query or select a privacy mode (*Off*, *Balanced* with DNS-only BIMI, or *Strict* for completely offline address-book & initials). 🔒
+- **Per-Sender Rules**: Pin a specific picture or hide pictures entirely for specific senders or domains. 🎯
+- **Automatic Contact Pictures**: Automatically assigns a profile picture to contacts when you save them without a photo. 👥✨
+- **Inbox & Message Header Customization**: Adds profile images to both your **inbox list** (table and cards view) and **message headers**. 📧🖼️
+- **BIMI Support**: Supports **Brand Indicators for Message Identification (BIMI)** with SVG rasterization to safely display official logos from companies. ✅🔒
+- Compatible with Thunderbird extension Thunderbird Conversations.
 
-## What changed
+![Preview in inbox list](images/inboxList_square.webp)
 
-**Performance**
+## Installation
 
-- The inbox list is no longer re-scanned on every message open.
-- Avatars render from the viewport only, instead of the entire row set.
-- Hard ceilings on rows walked per pass, so a large folder cannot stall the UI.
-- Correspondent resolution is memoized per message.
-- Recycled rows repaint from a main-process cache rather than refetching.
-- Fixed a runaway folder scan triggered when `firstDisplayedMessageId` was NaN.
+Official installation from [Thunderbird Add-on site](https://addons.thunderbird.net/):
 
-**Privacy**
+- Download and install [Auto Profile Picture](https://addons.thunderbird.net/thunderbird/addon/auto-profile-picture/) via the `Add-ons Manager`.
+- From the [Thunderbird Menu Bar](https://support.mozilla.org/en-US/kb/display-thunderbird-menus-and-toolbar), select `Add-ons and Themes` to open the menu.
+- In the search field, type `Auto Profile Picture` and press `Enter`.
+- Click on the `+ Add to Thunderbird` button, then click `Add` on the confirmation dialog to confirm.
 
-- Online lookups are configurable: choose the sources, or restrict them with a
-  privacy mode. BIMI, Gravatar and DuckDuckGo are on by default.
-- Libravatar and the favicon-webpage fallback were dropped from the default
-  chains. The latter downloaded a sender's whole homepage just to hunt for a
-  `<link rel="icon">` tag — a lot of traffic, and an odd thing to do given an
-  icon reads as a trust signal.
+Install the XPI file directly:
 
-**Features**
+- Download [GitHub XPI version](https://github.com/noam-sc/thunderbird-auto-profile-picture/releases/latest) via the `Add-ons Manager`.
+- From the [Thunderbird Menu Bar](https://support.mozilla.org/en-US/kb/display-thunderbird-menus-and-toolbar), select `Add-ons and Themes` to open the menu.
+- Click the gear icon and choose `Install Add-on From File…`
+- Choose the downloaded XPI file, and click `Add`.
 
-- A configurable provider chain, so you choose which sources are tried and in
-  what order.
-- Per-sender rules to pin a specific picture or hide one entirely.
-- Cache lifetimes you set yourself, for both hits and misses.
-- Picture shape and initials colour.
-- A rebuilt settings page.
+## Support this project
 
-## Install & Build
+If you find this project useful, please consider supporting it by:
 
-Build the `.xpi` package yourself:
+- 📝 [Writing a review](https://addons.thunderbird.net/thunderbird/addon/auto-profile-picture/reviews/) on the Thunderbird Add-ons website (ATN)
+- ⭐️ Giving a Star on the GitHub repository.
+- Contribute to the project by reporting bugs, suggesting new features, or submitting pull requests.
+
+If you encounter any problem, please issue a bug report. If you have ideas for additional features, please issue a feature request.
+
+## Contributing
+
+Use this section to get started on developing this addon locally. Any contributions you make are **greatly appreciated**.
+
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+
+### Prerequisites
+
+- Mozilla Thunderbird (128.0+)
+- Git
+- Node.js
+
+### Installation
+
+- [Clone](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) this Git repository
+- In Thunderbird Add-ons settings page, click on the gear icon
+- Choose `Debug Add-ons`
+- Click on `Load Temporary Add-on...`
+- Select the `manifest.json` file in the root folder of this repository
+
+### Build Package
+
+To build the `.xpi` add-on package:
 
 ```bash
-git clone https://github.com/noam-sc/thunderbird-auto-profile-picture
-cd thunderbird-auto-profile-picture
 git archive --format=zip -o auto-profile-picture.xpi HEAD
 ```
 
-In Thunderbird, go to **Add-ons and Themes → the gear icon → Install Add-on From File**, and select `auto-profile-picture.xpi`.
+### Tests & Lint
 
-The package is built from git tracked files minus development tooling and tests declared with `export-ignore` in `.gitattributes`. Every entry carries the commit's timestamp, making builds reproducible.
+- Run `npm install` to install dependencies
+- Run `npm test` to run the tests
+- Run `npm run lint` to run the linter
 
-### Compatibility
+## License
 
-Requires Thunderbird 128 or later (up to 157). Supports both table and card views.
+Distributed under the MPL 2.0 License. See [LICENSE](LICENSE) for more information.
 
-## Provenance
+## Credits
 
-The history carries upstream's own commits up to 2.5.0 (the merge of pull
-request #25), recovered from a public fork after the original repository became
-unreachable. 2.5.1 was published without its source, so the three commits that
-follow were reconstructed from the package on addons.thunderbird.net; each says
-so, and credits Noam SCHMITT as co-author. The fork's commits are replayed on
-top with their original authors and dates, and where one had to be adapted to
-2.5.1, its message ends with a replay note saying how.
+This add-on relies on and acknowledges these open source projects and contributors:
 
-The history was rebuilt this way by Clément Gayot, who also contributed the
-security fixes listed in the [changelog](CHANGELOG.md).
-
-Every commit message carries its reasoning.
-
-## Licence
-
-Mozilla Public License 2.0 — see [LICENSE](LICENSE).
-
-Upstream work is Copyright (c) Noam SCHMITT, under the same licence. See
-[NOTICE](NOTICE) for attribution, including two third-party components whose
-headers were lost before this fork: `libs/ical.js` (a minified build of
-[ICAL.js][icaljs], MPL-2.0) and the vendored [Pico CSS][pico] subset in the
-settings stylesheet (MIT).
-
-[icaljs]: https://github.com/kewisch/ical.js
-[pico]: https://github.com/picocss/pico
+- [Mozilla Thunderbird](https://www.thunderbird.net/)
+- [ICAL.js](https://github.com/kewisch/ical.js)
+- [Pico CSS](https://github.com/picocss/pico) (settings UI)
+- Extension contacts part: Auto Avatar extension by Seth Falco
+- Extension icon: Iconsax Duotone Filled Icons collection by Iconsax
+- Version 2.6.0 overhaul (viewport rendering engine, privacy pipeline, SVG rasterization, settings redesign):
+  - [Sergio Hernández (El-Mundos)](https://github.com/El-Mundos)
+  - [Clément Gayot](https://github.com/clement-gayot)
