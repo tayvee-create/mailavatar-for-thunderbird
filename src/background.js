@@ -126,7 +126,7 @@ function initListeners() {
     displayInboxList(tab);
   });
 
-  browser.runtime.onMessage.addListener(async (message, _sender) => {
+  browser.runtime.onMessage.addListener((message, _sender) => {
     if (message.action === "displayInboxList") {
       displayInboxList();
     } else if (message.action === "refreshSettings") {
