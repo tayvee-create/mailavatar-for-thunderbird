@@ -5,13 +5,13 @@
 - Add automatic retry delay after 30 days when no profile picture is found
 - Options to disable and enable sources
 
-## 2.6.0 - 2026-09-27
+## 2.6.0 - 2026-10-02
 
 Major performance overhaul, security hardening, and feature upgrade integrating
 improvements from Sergio Hernández (El-Mundos) and Clément Gayot.
 
 Special thanks to [Sergio Hernández (El-Mundos)](https://github.com/El-Mundos) and
-[Clément Gayot](https://github.com/clement-gayot) for their substantial contributions.
+[Clément Gayot](https://github.com/clement-gayot) for their substantial contributions in their fork.
 
 ### Added
 
