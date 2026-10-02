@@ -1,9 +1,15 @@
 import { expect } from "chai";
-import MailService from "../../src/src/MailService.js";
+import MailService from "../../src/MailService.js";
 
 describe("MailService.getCorrespondent - addy.io aliases", () => {
   const mailService = new MailService({
     getAvatar: async () => null,
+  });
+
+  // getCorrespondent memoizes by message id, and the tests here reuse the
+  // same id for different messages.
+  beforeEach(() => {
+    mailService.correspondentCache.clear();
   });
 
   it("should use x-anonaddy-original-sender header when present", async () => {

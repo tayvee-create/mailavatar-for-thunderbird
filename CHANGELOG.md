@@ -5,6 +5,65 @@
 - Add automatic retry delay after 30 days when no profile picture is found
 - Options to disable and enable sources
 
+## 2.6.0 - 2026-10-02
+
+Major performance overhaul, security hardening, and feature upgrade integrating
+improvements from Sergio Hernández (El-Mundos) and Clément Gayot.
+
+Special thanks to [Sergio Hernández (El-Mundos)](https://github.com/El-Mundos) and
+[Clément Gayot](https://github.com/clement-gayot) for their substantial contributions in their fork.
+
+### Added
+
+- Configurable provider chain: choose which sources are tried, and in what order
+- Privacy modes for online lookups (Off, Balanced, Strict)
+- Per-sender rules to pin a specific picture or hide one entirely
+- User-set cache lifetimes, for both found and not-found pictures
+- Avatar shape (circle, rounded square, square) and initials colour settings
+- Rebuilt settings page around grouped rows
+- Viewport-only rendering pipeline for large folders
+- SVG avatar rasterization before insertion into chrome documents to safeguard against malicious SVG payloads
+- Hardened BIMI logo fetches and validation
+
+### Changed
+
+- The inbox list is no longer re-scanned on every message open
+- Inbox-list avatars render from the viewport only, with hard ceilings on rows walked per pass
+- Correspondent resolution is memoized per message, and recycled rows repaint from a cache
+- Each inbox-list avatar appears as soon as its own lookup finishes, instead of every row waiting for the slowest one; a row is still painted once, with its final picture or initials
+- Correspondents at the same domain share its lookups, in flight and, for misses, for the not-found cache lifetime: no more duplicate requests, and each subdomain no longer asks again for its parent domain
+- The same address shown under different names is looked up once
+- Cached pictures and not-found markers expire after a set time
+- Libravatar and the favicon-webpage fallback are no longer in the default lookup chains
+- Classes, dataset keys and element ids are properly scoped and protected against DOM mutation conflicts
+- Compatible with Thunderbird 128 to 157
+
+### Fixed
+
+- Runaway folder scan when `firstDisplayedMessageId` was NaN
+- `disableCache` is honoured when writing to the cache, not only when reading
+- Pictures from domain-level providers are cached once per domain instead of once per address
+- The cards view layout also works before Thunderbird 155
+- Inbox-list rows that appear while avatars are being looked up, for instance when a folder opens on its selected message, are no longer left blank until the next scroll
+- A domain with no logo, or a favicon found for someone else there, no longer keeps a person at that domain from getting their Gravatar; the provider order is followed
+- Clearing the cache also drops the pictures and misses held in memory, instead of keeping them until restart
+- One slow sender no longer leaves the inbox list blank after scrolling until something else, like a click, triggers a repaint
+- Picture downloads and BIMI lookups give up after 5 seconds instead of waiting on an unresponsive server
+- Disabling, removing or updating the add-on removes its inbox-list avatars and stops repainting them, instead of leaving the previous version running until Thunderbird restarts
+
+### Security
+
+- SVG pictures are rasterized to PNG before they reach Thunderbird's privileged UI
+- Downloaded pictures must be `image/*` and at most 1 MB
+- BIMI logo URLs must be HTTPS on a public host name, with no port, credentials or IP address
+
+## 2.5.1 - 2026-09-14
+
+### Fixed
+
+- Fix integration with TB 155
+
+>>>>>>> 9ac476a (📝 Add a 2.6.0 entry to the changelog)
 ## 2.5.0 - 2026-02-08
 
 ### Changed

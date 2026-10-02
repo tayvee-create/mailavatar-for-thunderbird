@@ -24,11 +24,8 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      - name: Install zip
-        uses: montudor/action-zip@v1
       - name: Archive release
-        run: zip -qq -r auto-profile-picture.xpi .
-        working-directory: src
+        run: git archive --format=zip -o auto-profile-picture.xpi HEAD
       - name: Create release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -37,4 +34,4 @@ jobs:
           gh release create "$tag" \
             --title="$tag" \
             --draft \
-            src/auto-profile-picture.xpi
+            auto-profile-picture.xpi

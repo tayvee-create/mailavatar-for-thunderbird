@@ -1,6 +1,6 @@
 <div align="center">
 <a href="https://addons.thunderbird.net/thunderbird/addon/auto-profile-picture/">
-<img src="src/images/icon.svg" alt="Logo" width="80" height="80">
+<img src="images/icon.svg" alt="Logo" width="80" height="80">
 </a>
 <h3 align="center">Auto Profile Picture</h3>
 <h4 align="center">Mozilla Thunderbird Add-on</h4>
@@ -22,25 +22,27 @@ Upgrade your Thunderbird experience with intelligent sender visualization that t
 
 Upgrade your inbox with clearer, more recognizable sender visuals — making email management smoother and more intuitive.
 
-- **Automated Profile Images**: Replaces default grey sender icons with their **company logos** or **Gravatar avatars** for a more organized and professional inbox. 🏢
-- **Automatic Contact Pictures**: Automatically assigns a profile picture to contacts when you save them without a photo, simplifying your contact list management. 👥✨
-- **Inbox & Message Header Customization**: Adds profile images to both your **inbox list** and **message headers**, improving sender recognition at a glance. 📧🖼️
-- **BIMI Support**: Supports **Brand Indicators for Message Identification (BIMI)**, displaying official logos from companies. ✅🔒
-- **Streamlined Interface**: Delivers a cleaner, more efficient email experience with instant visual identification of senders. 🖥️✨
-- Compatible with Thunderbird extension Thunderbird Conversations
+- **Automated Profile Images**: Replaces default grey sender icons with their **company logos**, **Gravatar avatars**, or styled initials for a cleaner, more organized inbox. 🏢
+- **High Performance on Large Folders**: Viewport-only rendering pipeline with memoized lookups and shared domain queries ensures smooth scrolling on folders with thousands of messages. ⚡
+- **Privacy Controls**: Choose which online sources to query or select a privacy mode (*Off*, *Balanced* with DNS-only BIMI, or *Strict* for completely offline address-book & initials). 🔒
+- **Per-Sender Rules**: Pin a specific picture or hide pictures entirely for specific senders or domains. 🎯
+- **Automatic Contact Pictures**: Automatically assigns a profile picture to contacts when you save them without a photo. 👥✨
+- **Inbox & Message Header Customization**: Adds profile images to both your **inbox list** (table and cards view) and **message headers**. 📧🖼️
+- **BIMI Support**: Supports **Brand Indicators for Message Identification (BIMI)** with SVG rasterization to safely display official logos from companies. ✅🔒
+- Compatible with Thunderbird extension Thunderbird Conversations.
 
 ![Preview in inbox list](images/inboxList_square.webp)
 
 ## Installation
 
-Official installation (requires Internet access) from [Thunderbird Add-on site](https://addons.thunderbird.net/):
+Official installation from [Thunderbird Add-on site](https://addons.thunderbird.net/):
 
 - Download and install [Auto Profile Picture](https://addons.thunderbird.net/thunderbird/addon/auto-profile-picture/) via the `Add-ons Manager`.
 - From the [Thunderbird Menu Bar](https://support.mozilla.org/en-US/kb/display-thunderbird-menus-and-toolbar), select `Add-ons and Themes` to open the menu.
 - In the search field, type `Auto Profile Picture` and press `Enter`.
 - Click on the `+ Add to Thunderbird` button, then click `Add` on the confirmation dialog to confirm.
 
-Install (with or without Internet access) the XPI file directly:
+Install the XPI file directly:
 
 - Download [GitHub XPI version](https://github.com/noam-sc/thunderbird-auto-profile-picture/releases/latest) via the `Add-ons Manager`.
 - From the [Thunderbird Menu Bar](https://support.mozilla.org/en-US/kb/display-thunderbird-menus-and-toolbar), select `Add-ons and Themes` to open the menu.
@@ -65,8 +67,9 @@ If you have a suggestion that would make this better, please fork the repo and c
 
 ### Prerequisites
 
-- Mozilla Thunderbird
+- Mozilla Thunderbird (128.0+)
 - Git
+- Node.js
 
 ### Installation
 
@@ -74,22 +77,35 @@ If you have a suggestion that would make this better, please fork the repo and c
 - In Thunderbird Add-ons settings page, click on the gear icon
 - Choose `Debug Add-ons`
 - Click on `Load Temporary Add-on...`
-- Select the `manifest.json` file in the `/src/` folder of this repository
+- Select the `manifest.json` file in the root folder of this repository
 
-### Tests
+### Build Package
 
-- Run `npm install` to install the dependencies
-- Run `npm run test` to run the tests
+To build the `.xpi` add-on package:
+
+```bash
+git archive --format=zip -o auto-profile-picture.xpi HEAD
+```
+
+### Tests & Lint
+
+- Run `npm install` to install dependencies
+- Run `npm test` to run the tests
+- Run `npm run lint` to run the linter
 
 ## License
 
-Distributed under the MPL 2.0 License. See [MPL 2.0 License](https://opensource.org/license/mpl-2-0) for more information.
+Distributed under the MPL 2.0 License. See [LICENSE](LICENSE) for more information.
 
 ## Credits
 
-This add-on relies on some open sourced projects
+This add-on relies on and acknowledges these open source projects and contributors:
 
 - [Mozilla Thunderbird](https://www.thunderbird.net/)
 - [ICAL.js](https://github.com/kewisch/ical.js)
+- [Pico CSS](https://github.com/picocss/pico) (settings UI)
 - Extension contacts part: Auto Avatar extension by Seth Falco
 - Extension icon: Iconsax Duotone Filled Icons collection by Iconsax
+- Version 2.6.0 overhaul (viewport rendering engine, privacy pipeline, SVG rasterization, settings redesign):
+  - [Sergio Hernández (El-Mundos)](https://github.com/El-Mundos)
+  - [Clément Gayot](https://github.com/clement-gayot)

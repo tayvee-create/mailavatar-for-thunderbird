@@ -1,0 +1,20 @@
+# The .xpi is built with git archive, which leaves out every path marked
+# export-ignore: the repository's own tooling, tests and docs.
+.gitattributes export-ignore
+.gitignore export-ignore
+.git-blame-ignore-revs export-ignore
+README.md export-ignore
+CHANGELOG.md export-ignore
+SECURITY.md export-ignore
+biome.json export-ignore
+package.json export-ignore
+package-lock.json export-ignore
+test/ export-ignore
+images/*.webp export-ignore
+PRIVACY.md export-ignore
+docs/ export-ignore
+AGENTS.md export-ignore
+VENDOR.md export-ignore
+src/VENDOR.md export-ignore
+.github/ export-ignore
+.cursor/ export-ignore

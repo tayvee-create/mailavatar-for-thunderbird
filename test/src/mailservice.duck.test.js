@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import MailService from "../../src/src/MailService.js";
+import MailService from "../../src/MailService.js";
 
 const GOOGLE_DRIVE_PROXY_EMAIL = "drive-shares-noreply@google.com";
 const GOOGLE_DRIVE_REAL_EMAIL = "real@sender.com";
@@ -10,6 +10,12 @@ const DUCK_INVALID_RELAY_EMAIL = "invalid_relay_email@duck.com";
 describe("MailService.getCorrespondent - relays", () => {
   const mailService = new MailService({
     getAvatar: async () => null,
+  });
+
+  // getCorrespondent memoizes by message id, and the tests here reuse the
+  // same id for different messages.
+  beforeEach(() => {
+    mailService.correspondentCache.clear();
   });
 
   it("should handle Duck relay pattern", async () => {
