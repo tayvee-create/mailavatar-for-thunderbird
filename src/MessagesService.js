@@ -21,6 +21,67 @@ class MessagesService {
     this.pendingTab = null;
     this.pendingTriggeredFromDOMEvent = false;
     this.processId = 0;
+    /**
+     * Messages already read from mailTabs.getListedMessages(), by id, so a
+     * scroll only lists the view again for messages it has not seen yet.
+     * @type {Map<number, Object>}
+     */
+    this.listedMessages = new Map();
+    /** In-flight listing, shared by passes that overlap. */
+    this.listing = null;
+  }
+
+  /**
+   * Returns the listed messages with the given ids, reading the tab's message
+   * list with mailTabs.getListedMessages() for the ones not seen yet. Paging
+   * stops as soon as every requested message has been found.
+   * @param {number} tabId - The mail tab ID.
+   * @param {Array<number>} ids - Message ids, in display order.
+   * @returns {Promise<Array<Object>>} - The messages found, in the same order.
+   */
+  async getListedMessages(tabId, ids) {
+    let missing = ids.filter((id) => !this.listedMessages.has(id));
+    if (missing.length > 0 && this.listing) {
+      // Another pass is already listing; it may well find these.
+      await this.listing;
+      missing = missing.filter((id) => !this.listedMessages.has(id));
+    }
+    if (missing.length > 0) {
+      this.listing = this.listMessages(tabId, new Set(missing));
+      try {
+        await this.listing;
+      } finally {
+        this.listing = null;
+      }
+    }
+    return ids.map((id) => this.listedMessages.get(id)).filter(Boolean);
+  }
+
+  /**
+   * Pages through the tab's listed messages until all wanted ids were seen.
+   * @param {number} tabId - The mail tab ID.
+   * @param {Set<number>} wanted - Ids still to find; emptied as found.
+   */
+  async listMessages(tabId, wanted) {
+    // Soft cap to keep memory flat on very large folders.
+    if (this.listedMessages.size > 20000) {
+      this.listedMessages.clear();
+    }
+    let page = await browser.mailTabs.getListedMessages(tabId);
+    while (page) {
+      for (const message of page.messages) {
+        this.listedMessages.set(message.id, message);
+        wanted.delete(message.id);
+      }
+      if (!page.id) {
+        return;
+      }
+      if (wanted.size === 0) {
+        await browser.messages.abortList(page.id);
+        return;
+      }
+      page = await browser.messages.continueList(page.id);
+    }
   }
 
   /**
@@ -144,8 +205,9 @@ class MessagesService {
    * Viewport-only inbox-list decoration.
    *
    * Instead of walking the whole folder to map avatars to global message
-   * offsets, this reads ONLY the rows currently rendered on screen (bounded to
-   * ~a few dozen regardless of folder size), starts resolving their avatars,
+   * offsets, this reads ONLY the ids of the rows currently rendered on screen
+   * (bounded to ~a few dozen regardless of folder size), reads those messages
+   * with mailTabs.getListedMessages(), starts resolving their avatars,
    * and re-arms a listener straight away so the next scroll / view change
    * reads the new set of visible rows while those lookups are still painting.
    * This is what makes big folders fast.
@@ -164,7 +226,8 @@ class MessagesService {
       JSON.stringify({ radius: shapeToRadius(shape) }),
     );
 
-    const rows = await browser.headerApi.getVisibleRowMessages(tabId);
+    const ids = await browser.headerApi.getRenderedMessageIds(tabId);
+    const messages = await this.getListedMessages(tabId, ids);
     if (currentProcessId !== this.processId) {
       return;
     }
@@ -172,13 +235,13 @@ class MessagesService {
     // Resolve each visible row's correspondent (memoized, cheap).
     const resolved = (
       await Promise.all(
-        rows.map(async ({ key, message }) => {
+        messages.map(async (message) => {
           try {
             const author = await this.mailService.getCorrespondent(
               message,
               "inboxList",
             );
-            return { key, author };
+            return { key: message.id, author };
           } catch (_e) {
             return null;
           }
@@ -243,10 +306,7 @@ class MessagesService {
     if (currentProcessId !== this.processId) {
       return;
     }
-    await this.installDOMlistener(
-      tabId,
-      rows.map(({ key }) => key),
-    );
+    await this.installDOMlistener(tabId, ids);
   }
 }
 

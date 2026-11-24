@@ -1353,6 +1353,36 @@ function teardownThreadPane(window) {
 // biome-ignore lint/correctness/noUnusedVariables: Variable name required by the extension API
 var headerApi = class extends ExtensionCommon.ExtensionAPI {
   getAPI(context) {
+    const { messageManager } = context.extension;
+
+    /**
+     * The WebExtension id of a message header, as the messages and mailTabs
+     * APIs know it.
+     * @param {Object} hdr - nsIMsgDBHdr
+     * @returns {number|null}
+     */
+    const toMessageId = (hdr) => {
+      try {
+        return messageManager.convert(hdr)?.id ?? null;
+      } catch (_e) {
+        return null;
+      }
+    };
+
+    /**
+     * The paint-cache key of the message with this WebExtension id.
+     * @param {number|string} id
+     * @returns {string|null}
+     */
+    const idToCacheKey = (id) => {
+      try {
+        const hdr = messageManager.get(Number(id));
+        return hdr ? msgCacheKey(hdr) : null;
+      } catch (_e) {
+        return null;
+      }
+    };
+
     return {
       headerApi: {
         /**
@@ -1411,29 +1441,26 @@ var headerApi = class extends ExtensionCommon.ExtensionAPI {
         },
 
         /**
-         * Viewport-only: returns the messages for the rows that are currently
-         * rendered on screen, read directly from the message view (random
-         * access, no folder pagination). Skips grouped/dummy header rows.
+         * Viewport-only: returns the WebExtension ids of the messages whose
+         * rows are currently rendered on screen. No WebExtension API exposes
+         * which rows are visible, so only the ids are returned here; the
+         * messages themselves are read with mailTabs.getListedMessages().
+         * Skips grouped/dummy header rows.
          *
          * @param {number} tabId - The tab ID.
-         * @returns {Array<{index:number, message:Object}>}
+         * @returns {Array<number>}
          */
-        async getVisibleRowMessages(tabId) {
+        async getRenderedMessageIds(tabId) {
           const { nativeTab } = context.extension.tabManager.get(tabId);
           const window = getContentWindow(nativeTab);
-          const result = [];
-          for (const { index, hdr, msgKey } of getRenderedMessageRows(
-            window?.threadTree,
-          )) {
-            let message;
-            try {
-              message = context.extension.messageManager.convert(hdr);
-            } catch (_e) {
-              message = { author: hdr.author || "", recipients: [] };
+          const ids = [];
+          for (const { hdr } of getRenderedMessageRows(window?.threadTree)) {
+            const id = toMessageId(hdr);
+            if (id != null) {
+              ids.push(id);
             }
-            result.push({ index, key: msgKey, message });
           }
-          return result;
+          return ids;
         },
 
         /**
@@ -1446,7 +1473,7 @@ var headerApi = class extends ExtensionCommon.ExtensionAPI {
          * message no longer on screen is only cached, for when it comes back.
          *
          * @param {number} tabId - The tab ID.
-         * @param {string} urlsJSON - JSON map of { messageKey: urlOrInitialsObj }.
+         * @param {string} urlsJSON - JSON map of { messageId: urlOrInitialsObj }.
          * @returns {Object} - Status object.
          */
         async paintRowAvatars(tabId, urlsJSON) {
@@ -1467,8 +1494,11 @@ var headerApi = class extends ExtensionCommon.ExtensionAPI {
           }
           // Cached by message so a row Thunderbird recycles later can be
           // repainted without asking the background.
-          for (const [msgKey, url] of Object.entries(urls)) {
-            cache.set(msgKey, url);
+          for (const [id, url] of Object.entries(urls)) {
+            const msgKey = idToCacheKey(id);
+            if (msgKey) {
+              cache.set(msgKey, url);
+            }
           }
 
           // Every rendered row with a cached avatar is painted, not only the
@@ -1529,7 +1559,7 @@ var headerApi = class extends ExtensionCommon.ExtensionAPI {
          * no change can slip between them.
          *
          * @param {number} tabId - The tab ID.
-         * @param {string} [attemptedKeysJSON] - JSON array of message keys.
+         * @param {string} [attemptedKeysJSON] - JSON array of message ids.
          * @returns {Promise<string>} The event type, or "stale".
          */
         async installEventListeners(tabId, attemptedKeysJSON) {
@@ -1538,7 +1568,10 @@ var headerApi = class extends ExtensionCommon.ExtensionAPI {
           const threadTree = window.threadTree;
           if (
             attemptedKeysJSON &&
-            hasUnresolvedRows(window, new Set(JSON.parse(attemptedKeysJSON)))
+            hasUnresolvedRows(
+              window,
+              new Set(JSON.parse(attemptedKeysJSON).map(idToCacheKey)),
+            )
           ) {
             return "stale";
           }

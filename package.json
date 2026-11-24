@@ -2,12 +2,14 @@
   "devDependencies": {
     "@biomejs/biome": "2.3.14",
     "chai": "^4.5.0",
-    "mocha": "^11.8.0"
+    "mocha": "^11.8.0",
+    "webext-linter": "github:thunderbird/webext-linter#84f77fdcf92a0abcf768fd8222967a421956d42e"
   },
   "scripts": {
-    "test": "mocha \"**/*.test.js\"",
+    "test": "mocha \"test/**/*.test.js\"",
     "lint": "biome check .",
-    "lint:fix": "biome check --write ."
+    "lint:fix": "biome check --write .",
+    "review": "node scripts/review.js"
   },
   "type": "module",
   "dependencies": {

@@ -93,9 +93,10 @@ export function sanitizeOverrides(overrides) {
     }
     if (override.mode === "url") {
       const url = typeof override.url === "string" ? override.url.trim() : "";
-      // Only http(s) and data URLs: the value is fetched, so anything else is
-      // either useless or a way to point the add-on at the local filesystem.
-      if (!/^(https?:\/\/|data:image\/)/i.test(url)) {
+      // Only https and data URLs: the value is fetched, so plain http would
+      // leak the request in clear, and anything else is either useless or a
+      // way to point the add-on at the local filesystem.
+      if (!/^(https:\/\/|data:image\/)/i.test(url)) {
         continue;
       }
       clean.push({ match, mode: "url", url });
