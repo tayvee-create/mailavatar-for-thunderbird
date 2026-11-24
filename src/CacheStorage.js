@@ -109,7 +109,7 @@ export default class CacheStorage {
       return "empty";
     }
     try {
-      // only for Thunderbird 128+
+      // Thunderbird 137+; older versions throw and use the fallback below.
       const cacheSize = await browser.messengerUtilities.formatFileSize(bytes);
       return cacheSize;
     } catch (_error) {}

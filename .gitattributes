@@ -16,6 +16,7 @@ docs/ export-ignore
 AGENTS.md export-ignore
 .github/ export-ignore
 .cursor/ export-ignore
+scripts/ export-ignore
 
 # Preserve byte-for-byte integrity for vendored libraries (prevent CRLF conversions on export/checkout)
 libs/* -text

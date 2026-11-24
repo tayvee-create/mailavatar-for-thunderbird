@@ -34,7 +34,7 @@ export default class Author {
     }
     let result;
     try {
-      // only for Thunderbird 128+
+      // Thunderbird 137+; older versions throw and use the fallback below.
       const parsed =
         await browser.messengerUtilities.parseMailboxString(author); // SLOW according to Thunderbird Profiler (5ms)
       if (parsed) {

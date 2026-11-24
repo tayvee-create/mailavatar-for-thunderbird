@@ -5,3 +5,8 @@ pico.css
 node_modules/
 dist/
 *.zip
+# webext-linter caches (npm run review)
+.schema-cache/
+.lib-mozilla-hash-db-cache/
+.lib-cdn-lookup-cache/
+.experiments-cache/

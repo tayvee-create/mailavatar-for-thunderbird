@@ -37,7 +37,7 @@
         ]
       },
       {
-        "name": "getVisibleRowMessages",
+        "name": "getRenderedMessageIds",
         "type": "function",
         "async": true,
         "parameters": [

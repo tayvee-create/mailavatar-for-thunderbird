@@ -18,10 +18,14 @@ hardening (below).
 API can draw into the message list rows or add an image to the message header
 pane. It is limited to that:
 
-- `getVisibleRowMessages`, `paintRowAvatars`, `installEventListeners`,
-  `setAvatarStyle`: read the rows currently rendered in `threadTree`, paint an
-  avatar element into them, and listen for scroll/view changes so newly
-  rendered rows get painted. Only the rows on screen are touched.
+- `getRenderedMessageIds`, `paintRowAvatars`, `installEventListeners`,
+  `setAvatarStyle`: return the ids of the messages whose rows are currently
+  rendered in `threadTree` (no WebExtension API exposes which rows are on
+  screen), paint an avatar element into them, and listen for scroll/view
+  changes so newly rendered rows get painted. Only the rows on screen are
+  touched. The messages themselves are read with
+  `mailTabs.getListedMessages()`; the Experiment no longer converts or returns
+  message data.
 - `pictureHeaders`, `pictureHeadersConversation`: the same for the message
   header and the Thunderbird Conversations view.
 

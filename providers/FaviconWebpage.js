@@ -35,10 +35,18 @@ export default class FaviconWebpageProvider extends Provider {
 
     if (!faviconUrl) return false;
 
-    if (faviconUrl.startsWith("http")) {
-      return faviconUrl;
-    } else {
-      return `https://${domain}${faviconUrl}`;
+    // Resolves relative and protocol-relative hrefs against the page, which
+    // was fetched over https. An absolute http:// icon is upgraded rather than
+    // fetched in clear.
+    let url;
+    try {
+      url = new URL(faviconUrl, `https://${domain}/`);
+    } catch (_e) {
+      return false;
     }
+    if (url.protocol === "http:") {
+      url.protocol = "https:";
+    }
+    return url.protocol === "https:" ? url.href : false;
   }
 }
