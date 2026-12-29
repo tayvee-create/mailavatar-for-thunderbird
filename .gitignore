@@ -1,6 +1,7 @@
 *.xpi
 /public/
 *.png
+!images/*.png
 pico.css
 node_modules/
 dist/
