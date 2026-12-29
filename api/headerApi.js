@@ -134,7 +134,7 @@ const DEFAULT_FALLBACK_ICON =
 const INITIALS_PREFIX = "//INITIAL:";
 const DATA_URL_REGEX = /^data:([^;,]+)(;base64)?,(.*)$/;
 const ROW_AVATAR_REFERENCE = Symbol("autoProfilePictureRowAvatar");
-const RECIPIENT_AVATAR_OWNER = "auto-profile-picture";
+const RECIPIENT_AVATAR_OWNER = "mail-avatar";
 const EXTENSION_AVATAR_SELECTOR = `.recipient-avatar[data-auto-profile-picture-owner="${RECIPIENT_AVATAR_OWNER}"]`;
 
 function hasInitialsValue(value) {
@@ -834,7 +834,7 @@ function installCss(window) {
   // Applied on every call: the shape is a custom property on the root
   // element, set from the current setting, not part of the stylesheet text.
   applyAvatarStyle(window);
-  const existingStyle = document.getElementById("auto-profile-picture-style");
+  const existingStyle = document.getElementById("mail-avatar-style");
   if (existingStyle) {
     existingStyle.textContent = avatarCss;
     return;
@@ -842,7 +842,7 @@ function installCss(window) {
   const style = document.createElement("style");
 
   style.textContent = avatarCss;
-  style.id = "auto-profile-picture-style";
+  style.id = "mail-avatar-style";
   document.head.appendChild(style);
 }
 
@@ -853,7 +853,7 @@ function installCss(window) {
  */
 function uninstallCss(window) {
   const { document } = window;
-  const style = document.getElementById("auto-profile-picture-style");
+  const style = document.getElementById("mail-avatar-style");
   if (style) {
     style.remove();
   }

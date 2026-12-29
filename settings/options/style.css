@@ -1288,3 +1288,28 @@ body {
   margin-left: 0;
   color: var(--pico-del-color, #b3261e);
 }
+
+.disclaimer {
+  border: 3px solid #c62828;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-block: 1rem;
+}
+.disclaimer p {
+  margin-block: 0.5rem 0;
+}
+
+.section-heading {
+  border-top: 1px solid #8884;
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+}
+
+.triangle-key {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.triangle-key svg {
+  flex-shrink: 0;
+}

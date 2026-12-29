@@ -6,7 +6,8 @@ import Author from "./Author.js";
  * Service for handling messages and their associated avatars.
  */
 class MessagesService {
-  constructor(mailService, avatarService) {
+  constructor(mailService, avatarService, withheld = async () => null) {
+    this.withheld = withheld;
     this.mailService = mailService;
     this.avatarService = avatarService;
     this.WAIT_TIME_MS = defaultSettings.WAIT_TIME_MS;
@@ -241,7 +242,7 @@ class MessagesService {
               message,
               "inboxList",
             );
-            return { key: message.id, author };
+            return { key: message.id, message, author };
           } catch (_e) {
             return null;
           }
@@ -278,10 +279,12 @@ class MessagesService {
       });
     };
     Promise.all(
-      resolved.map(async ({ key, author }) => {
+      resolved.map(async ({ key, message, author }) => {
         // Awaited on its own line: `batch[key] = await ...` would bind the
         // batch before the lookup, and write into one already sent.
-        const payload = await this.getRowPayload(author);
+        const payload =
+          (await this.withheld(message, author)) ??
+          (await this.getRowPayload(author));
         batch[key] = payload;
         flushTimer ??= setTimeout(flush, this.PAINT_BATCH_MS);
       }),

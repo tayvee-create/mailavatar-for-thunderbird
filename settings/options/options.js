@@ -616,3 +616,37 @@ async function initialize() {
 }
 
 initialize();
+
+const honestLogosCheckbox = document.getElementById("honestLogos");
+settingsManager.getSetting("honestLogos").then((value) => {
+  honestLogosCheckbox.checked = value;
+});
+honestLogosCheckbox.addEventListener("change", () => {
+  settingsManager
+    .setSetting("honestLogos", honestLogosCheckbox.checked)
+    .then(() => {
+      browser.runtime.sendMessage({ action: "refreshSettings" });
+      browser.runtime.sendMessage({ action: "displayInboxList" });
+    });
+});
+
+const nameWarningsCheckbox = document.getElementById("nameWarnings");
+settingsManager.getSetting("nameWarnings").then((value) => {
+  nameWarningsCheckbox.checked = value;
+});
+nameWarningsCheckbox.addEventListener("change", () => {
+  settingsManager
+    .setSetting("nameWarnings", nameWarningsCheckbox.checked)
+    .then(() => {
+      browser.runtime.sendMessage({ action: "refreshSettings" });
+      browser.runtime.sendMessage({ action: "displayInboxList" });
+    });
+});
+
+const contentWarningsCheckbox = document.getElementById("contentWarnings");
+settingsManager.getSetting("contentWarnings").then((value) => {
+  contentWarningsCheckbox.checked = value;
+});
+contentWarningsCheckbox.addEventListener("change", () => {
+  settingsManager.setSetting("contentWarnings", contentWarningsCheckbox.checked);
+});

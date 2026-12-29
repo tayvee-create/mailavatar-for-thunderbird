@@ -1,9 +1,10 @@
-## Roadmap
+## MailAvatar for Thunderbird 0.6.1
 
-- Manivest v3 support
-- Externalize the CSS in the API to a separate CSS file and inject it using resource:// URLs
-- Add automatic retry delay after 30 days when no profile picture is found
-- Options to disable and enable sources
+First public version, based on Auto Profile Picture 2.6.0. Adds the sender check, warnings for
+mismatched names, misleading links and risky attachments, "Why this badge?" and choosing a sender's
+picture; fixes lookups made while offline, contact saving and Gravatar caching.
+
+# Auto Profile Picture history
 
 ## 2.6.0 - 2026-10-02
 

@@ -7,6 +7,8 @@ import ProfilePictureFetcher, { daysToMs } from "./ProfilePictureFetcher.js";
 import RecipientInitial from "./RecipientInitial.js";
 
 const MAX_CACHE_SIZE = 500;
+/** How long to wait before asking again after a service could not be reached. */
+const RETRY_FAILED_MS = 60 * 1000;
 
 /**
  * Service for managing avatar URLs.
@@ -18,6 +20,8 @@ export default class AvatarService {
      * @type {Map<string, string|null>}
      */
     this.sessionCacheAvatarUrls = new Map();
+    /** @type {Map<string, {at: number, result: string|null}>} */
+    this.recentFailures = new Map();
     /**
      * In-flight fetch promises keyed by lcAuthor.
      * Concurrent callers for the same author await the same Promise instead of polling.
@@ -182,6 +186,7 @@ export default class AvatarService {
     this.appearance = null;
     this.overrides = null;
     this.sessionCacheAvatarUrls.clear();
+    this.recentFailures.clear();
     this.pendingPromises.clear();
     domainLookups.clear();
   }
@@ -192,6 +197,21 @@ export default class AvatarService {
    */
   countWaitingAvatars() {
     return this.pendingPromises.size;
+  }
+
+  /**
+   * A fetcher that follows the user's sources, privacy setting and rules.
+   * Every lookup must be built here, so none can skip those settings.
+   * @param {Author} author
+   * @returns {Promise<ProfilePictureFetcher>}
+   */
+  async createFetcher(author) {
+    return new ProfilePictureFetcher(window, author, "duckduckgo", false, {
+      providers: await this.getProviderList(),
+      privacyMode: await this.getPrivacyMode(),
+      overrides: await this.getOverrides(),
+      ...(await this.getCacheRefresh()),
+    });
   }
 
   /**
@@ -216,6 +236,11 @@ export default class AvatarService {
       return this.sessionCacheAvatarUrls.get(lcAuthor);
     }
 
+    const failure = this.recentFailures.get(lcAuthor);
+    if (failure && Date.now() - failure.at < RETRY_FAILED_MS) {
+      return failure.result;
+    }
+
     // Already in-flight — share the existing Promise.
     if (this.pendingPromises.has(lcAuthor)) {
       return this.pendingPromises.get(lcAuthor);
@@ -232,13 +257,10 @@ export default class AvatarService {
     // The settings read happens inside the shared Promise: awaiting it before
     // registering the Promise would let concurrent callers for the same
     // author each start their own fetch.
+    let fetcher;
     const promise = (async () => {
-      return new ProfilePictureFetcher(window, author, "duckduckgo", false, {
-        providers: await this.getProviderList(),
-        privacyMode: await this.getPrivacyMode(),
-        overrides: await this.getOverrides(),
-        ...(await this.getCacheRefresh()),
-      }).getAvatar();
+      fetcher = await this.createFetcher(author);
+      return fetcher.getAvatar();
     })()
       .then((result) => {
         // Settings changed while this was in flight: callers already waiting
@@ -246,6 +268,12 @@ export default class AvatarService {
         if (this.pendingPromises.get(lcAuthor) !== promise) {
           return result;
         }
+        // A failed connection is not an answer: ask again in a while.
+        if (fetcher.lookupFailed) {
+          this.recentFailures.set(lcAuthor, { at: Date.now(), result });
+          return result;
+        }
+        this.recentFailures.delete(lcAuthor);
         // FIFO eviction: drop oldest entry when cache is full.
         if (this.sessionCacheAvatarUrls.size >= MAX_CACHE_SIZE) {
           const firstKey = this.sessionCacheAvatarUrls.keys().next().value;

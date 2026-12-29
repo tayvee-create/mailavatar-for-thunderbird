@@ -1,6 +1,5 @@
 import Author from "./Author.js";
 import ImageConverter from "./ImageConverter.js";
-import ProfilePictureFetcher from "./ProfilePictureFetcher.js";
 
 /**
  * Service for handling contacts and their profile pictures.
@@ -27,10 +26,8 @@ class ContactsService {
     if (!mail) return;
 
     const authorObject = await Author.fromAuthor(mail);
-    const file = await new ProfilePictureFetcher(
-      window,
-      authorObject,
-    ).getAvatar("file");
+    const fetcher = await this.avatarService.createFetcher(authorObject);
+    const file = await fetcher.getAvatar("file");
     if (!file) return;
 
     const pngFile = await new ImageConverter(file).convertToPng();

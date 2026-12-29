@@ -54,6 +54,13 @@ export class OnlineStrategy extends AvatarStrategy {
         this.fetcher.refreshNotFoundMs,
       );
     } catch (error) {
+      // fetch() rejects with TypeError when there is no connection.
+      if (
+        error.transient ||
+        ["TypeError", "TimeoutError", "AbortError"].includes(error.name)
+      ) {
+        this.fetcher.lookupFailed = true;
+      }
       console.warn(
         `Error while downloading ${this.strategyName}`,
         error,

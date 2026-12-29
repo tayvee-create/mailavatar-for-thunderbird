@@ -1,10 +1,9 @@
 {
   "manifest_version": 2,
   "name": "__MSG_extensionName__",
-  "version": "2.6.0",
+  "version": "0.6.1",
   "description": "__MSG_extensionDescription__",
-  "author": "Noam SCHMITT",
-  "homepage_url": "https://astucesweb.fr/projets/auto-profile-picture/",
+  "author": "tayvee-create",
   "icons": {
     "128": "images/icon.svg",
     "96": "images/icon.svg",
@@ -24,6 +23,7 @@
     "accountsRead",
     "storage",
     "addressBooks",
+    "menus",
     "<all_urls>"
   ],
   "experiment_apis": {
@@ -48,9 +48,9 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "autoprofilepicture@astucesweb.fr",
+      "id": "mailavatar@tayvee-create",
       "strict_min_version": "128.0",
-      "strict_max_version": "157.*"
+      "strict_max_version": "162.*"
     }
   }
 }

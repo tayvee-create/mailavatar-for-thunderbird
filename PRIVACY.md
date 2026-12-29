@@ -1,6 +1,6 @@
-# Privacy Policy — Auto Profile Picture
+# Privacy Policy — MailAvatar
 
-Auto Profile Picture shows a picture next to each message in Thunderbird:
+MailAvatar shows a picture next to each message in Thunderbird:
 the sender's photo, their organisation's logo, or their initials. This policy
 describes every piece of data the add-on reads, stores and sends to find those
 pictures.
@@ -25,6 +25,10 @@ pictures.
   that message to find the original sender. In sent-mail folders it shows the
   recipient instead. All of this happens inside Thunderbird.
 - **Address books**: photos stored in your contacts are used first, locally.
+
+For the email you open, it also reads the links in it and the names of its
+attachments, to warn about misleading ones. No link is visited and no file is
+opened.
 
 ## What the add-on writes
 
@@ -76,8 +80,6 @@ In the add-on's settings you can:
 
 Removing the add-on deletes its settings and cache.
 
-## Contact
+## Pictures you choose
 
-Noam SCHMITT
-Source code: https://github.com/noam-sc/thunderbird-auto-profile-picture
-Website: https://astucesweb.fr/projets/auto-profile-picture/
+A picture you choose for a sender is resized and saved inside your Thunderbird profile. It is not uploaded.

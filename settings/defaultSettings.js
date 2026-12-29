@@ -15,6 +15,9 @@
  */
 const defaultSettings = {
   inboxListEnabled: true,
+  honestLogos: true,
+  nameWarnings: true,
+  contentWarnings: true,
   contactsIntegrationEnabled: true,
   publicMails: [
     "gmail",

@@ -1,8 +1,13 @@
 import SettingsManager from "./settings/SettingsManager.js";
+import { initSenderMenu } from "./choose/menu.js";
 import Author from "./src/Author.js";
 import AvatarService from "./src/AvatarService.js";
 import CacheStorage from "./src/CacheStorage.js";
 import ContactsService from "./src/ContactsService.js";
+import { headerBadge, withheld } from "./src/HeaderBadge.js";
+import NameCheck from "./src/NameCheck.js";
+import ContentCheck from "./src/ContentCheck.js";
+import SenderCheck from "./src/SenderCheck.js";
 import MailService from "./src/MailService.js";
 import MessagesService from "./src/MessagesService.js";
 
@@ -24,7 +29,23 @@ await refreshSettings();
 const avatarService = new AvatarService();
 const mailService = new MailService(avatarService);
 const contactsService = new ContactsService(mailService, avatarService);
-const messagesService = new MessagesService(mailService, avatarService);
+const senderCheck = new SenderCheck();
+const nameCheck = new NameCheck();
+const contentCheck = new ContentCheck();
+const checks = {
+  avatarService,
+  senderCheck,
+  nameCheck,
+  contentCheck,
+  settingsManager,
+};
+messenger.contacts.onCreated.addListener(() => nameCheck.clear());
+messenger.contacts.onUpdated.addListener(() => nameCheck.clear());
+const messagesService = new MessagesService(
+  mailService,
+  avatarService,
+  (message, shown) => withheld(message, shown, checks),
+);
 
 /**
  * Handles the need for additional data in a tab
@@ -58,7 +79,10 @@ async function handleNeedData(tab, result) {
 async function displayInTab(tab, messages) {
   let urlsDict = {};
   for (const message of messages) {
-    const urls = await mailService.getUrl(message, "messageHeader");
+    const urls = await headerBadge(message, {
+      mailService,
+      ...checks,
+    });
     urlsDict = { ...urlsDict, ...urls };
   }
   const urlDictJSON = JSON.stringify(urlsDict);
@@ -155,6 +179,7 @@ function initListeners() {
 }
 
 initListeners();
+initSenderMenu({ mailService, displayInboxList, ...checks });
 if (inboxListEnabled) {
   displayInboxList();
 }

@@ -74,6 +74,11 @@ export default class BimiProvider extends Provider {
         signal: AbortSignal.timeout(5000),
       },
     );
+    if (!response.ok) {
+      const error = new Error(`DNS lookup failed (${response.status})`);
+      error.transient = true;
+      throw error;
+    }
     const json = await response.json();
     const records = json.Answer;
     if (!records) return false;

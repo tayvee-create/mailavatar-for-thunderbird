@@ -83,6 +83,11 @@ export default class ProfilePictureFetcher {
     this.domain = authorObject.getDomain();
     this.cache = new CacheStorage();
     this.disableCache = disableCache;
+    // Set when a service could not be reached: "no picture" is then unknown,
+    // not a fact, and must not be remembered.
+    this.lookupFailed = false;
+    // An out-of-date saved picture, shown if a new one cannot be fetched.
+    this.stalePicture = null;
     // Resolved provider chain, in lookup order. Reconciled against the registry
     // so a stored list from an older release can't reference a provider that no
     // longer exists.
@@ -216,7 +221,12 @@ export default class ProfilePictureFetcher {
     };
 
     this.cache.setProperty(`ICON_${iconDomain}`, fileInfos);
-    if (source === "gravatar" || this.author.isPublic()) {
+    // An address as the key means a person's own picture (Gravatar,
+    // Libravatar): it must not be filed under the whole domain.
+    if (iconDomain.includes("@")) {
+      return;
+    }
+    if (this.author.isPublic()) {
       this.cache.setProperty(`ICON_${this.author.getEmail()}`, fileInfos);
     } else {
       this.cache.setProperty(`ICON_${this.domain}`, fileInfos);
@@ -228,7 +238,7 @@ export default class ProfilePictureFetcher {
    * @param {string} iconDomain Domain associated with the icon
    */
   async saveNotFoundToCache(iconDomain) {
-    if (this.disableCache) {
+    if (this.disableCache || this.lookupFailed) {
       return;
     }
     const notFoundObject = {
@@ -296,7 +306,12 @@ export default class ProfilePictureFetcher {
     // would hold its row, and every row sharing its lookup, blank for good.
     const signal = AbortSignal.timeout(5000);
     return await this.wdow.fetch(url, { signal }).then(async (response) => {
-      if ((response.status === 404 && source === "gravatar") || !response.ok) {
+      if (response.status === 429 || response.status >= 500) {
+        const error = new Error(`Service unavailable (${response.status})`);
+        error.transient = true;
+        throw error;
+      }
+      if (!response.ok) {
         return null;
       }
       let blob = await this.readCappedBody(response);
@@ -356,7 +371,10 @@ export default class ProfilePictureFetcher {
       // picked up. Treat an expired icon as a cache miss so the strategy chain
       // re-resolves it (BIMI is tried first).
       if (isExpired(fileInfos.ts, this.refreshFoundMs)) {
-        this.cache.removeProperty(key);
+        this.stalePicture ??= await this.cache.getIcon(
+          fileInfos.path,
+          fileInfos.type,
+        );
         return null;
       }
       const blob = await this.cache.getIcon(fileInfos.path, fileInfos.type);
@@ -396,7 +414,7 @@ export default class ProfilePictureFetcher {
    * @param {string} key Domain or address the miss is stored under
    */
   saveNotFound(key) {
-    if (this.disableCache) {
+    if (this.disableCache || this.lookupFailed) {
       return;
     }
     this.cache.setProperty(`ICON_${key}`, { type: "notFound", ts: Date.now() });
@@ -537,18 +555,27 @@ export default class ProfilePictureFetcher {
 
       if (!this.author.isPublic()) {
         const response = await this.getDomainAvatar();
-        return response === "notFound" ? null : response;
+        return response === "notFound" ? this.fallbackPicture() : response;
       }
       const response = await this.getPublicAvatar();
       if (response === "notFound") {
         this.saveNotFoundToCache(this.domain);
-        return null;
+        return this.fallbackPicture();
       }
       return response;
     } catch (error) {
       console.error("Error fetching avatar", error);
       return null;
     }
+  }
+
+  /**
+   * What to show when no lookup produced a picture.
+   * @returns {Blob|null} The out-of-date picture if a service could not be
+   *   reached, otherwise null.
+   */
+  fallbackPicture() {
+    return this.lookupFailed ? this.stalePicture : null;
   }
 
   /**

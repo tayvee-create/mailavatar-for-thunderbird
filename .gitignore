@@ -10,3 +10,6 @@ dist/
 .lib-mozilla-hash-db-cache/
 .lib-cdn-lookup-cache/
 .experiments-cache/
+dist/
+practice/
+.DS_Store

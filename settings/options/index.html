@@ -3,17 +3,36 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title data-l10n-id="extensionName">Auto Profile Picture</title>
+  <title data-l10n-id="extensionName">MailAvatar for Thunderbird</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
   <main class="page">
     <header class="page-header">
-      <h1 class="page-title" data-l10n-id="extensionName">Profile pictures</h1>
+      <h1 class="page-title" data-l10n-id="extensionName">MailAvatar for Thunderbird</h1>
       <p class="page-intro" data-l10n-id="settingsIntro">Show a picture for the people who write to you, taken from their address book entry or their organisation's logo.</p>
     </header>
 
+    <h2 class="section-heading" data-l10n-id="tabSettings">Settings</h2>
+    <section class="triangle-key">
+      <svg viewBox="0 0 144 144" width="48" height="48" aria-hidden="true">
+        <circle cx="72" cy="72" r="72" fill="#c62828"/>
+        <path d="M72 17 122 103H22Z" fill="#fff"/>
+        <path d="M66 45h12v32H66zM66 85h12v11H66z" fill="#c62828"/>
+      </svg>
+      <div>
+        <strong data-l10n-id="triangleTitle">What the red triangle means</strong>
+        <p data-l10n-id="triangleIntro">Take care with this email. MailAvatar found at least one of these:</p>
+        <ul>
+            <li data-l10n-id="triangleCheck">Your mail provider could not confirm it came from the domain in the address.</li>
+            <li data-l10n-id="triangleName">The sender's name claims to be an address, organisation or contact that the address does not match.</li>
+            <li data-l10n-id="triangleLink">A link reads as one website but goes to another (opened emails only).</li>
+            <li data-l10n-id="triangleFile">An attachment is a type that can run code (opened emails only).</li>
+        </ul>
+        <p data-l10n-id="triangleMore">Right-click the message and choose "Why this badge?" to see which. It can be wrong, and no triangle does not mean an email is safe.</p>
+      </div>
+    </section>
     <section class="group" id="inbox">
       <h2 class="group-title" data-l10n-id="appearanceHeader">Where pictures appear</h2>
 
@@ -31,6 +50,31 @@
         </label>
         <p class="setting-help" data-l10n-id="inboxListDescription">Enable this option to show profile pictures in the inbox list.</p>
         <p class="setting-help setting-note" data-l10n-id="inboxListExperimentalNote">This feature reaches into parts of Thunderbird that can change between releases. If the message list misbehaves, turn it off and report the problem.</p>
+      </div>
+    </section>
+
+    <section class="group" id="checks">
+      <h2 class="group-title" data-l10n-id="checksHeader">Honest logos</h2>
+      <div class="setting">
+        <label class="setting-control">
+          <input id="honestLogos" type="checkbox" role="switch" />
+          <span data-l10n-id="honestLogosLabel">Show a picture only when the sender checks out</span>
+        </label>
+        <p class="setting-help" data-l10n-id="honestLogosHelp">A red triangle means your mail provider could not confirm it came from that domain, so take care. Initials mean there was no result. A picture does not mean an email is safe.</p>
+      </div>
+      <div class="setting">
+        <label class="setting-control">
+          <input id="nameWarnings" type="checkbox" role="switch" />
+          <span data-l10n-id="nameWarningsLabel">Warn when the name doesn't match the address</span>
+        </label>
+        <p class="setting-help" data-l10n-id="nameWarningsHelp">A red triangle means the name claims to be someone the address may not be. Right-click a message and choose "Why this badge?" to see why. It only spots some cases, and can be wrong.</p>
+      </div>
+      <div class="setting">
+        <label class="setting-control">
+          <input id="contentWarnings" type="checkbox" role="switch" />
+          <span data-l10n-id="contentWarningsLabel">Warn about misleading links and risky attachments</span>
+        </label>
+        <p class="setting-help" data-l10n-id="contentWarningsHelp">For the opened email only. A red triangle means a link reads as one website but goes to another, or an attachment could run code. Nothing is visited or opened. Genuine newsletters can set it off.</p>
       </div>
     </section>
 
@@ -142,6 +186,26 @@
       </fieldset>
       <article style="display:none" id="profilePicture" aria-busy="false"></article>
     </section>
+
+    <h2 class="section-heading" data-l10n-id="accessTitle">Why full access?</h2>
+      <p data-l10n-id="accessWhy">MailAvatar needs full, unrestricted access because Thunderbird has no ordinary way for an add-on to draw pictures in the message list or beside the sender's name. It has to reach into Thunderbird itself, and Thunderbird shows this warning for any add-on that does. The permission cannot be made narrower.</p>
+      <h3><strong data-l10n-id="accessUseTitle">What it does with its access</strong></h3>
+      <ul>
+        <li data-l10n-id="accessUseDraw">Sees which messages are on screen and draws pictures beside them.</li>
+        <li data-l10n-id="accessUseMail">Reads who sent a message and your mail provider's sender check and, for an email you open, its links and attachment names.</li>
+        <li data-l10n-id="accessUseContacts">Uses photos from your address book, spots when someone uses a contact's name, and can add a photo when you save a contact.</li>
+        <li data-l10n-id="accessUseOnline">Looks up pictures online, which tells those services the sender's domain or a scrambled form of their address. You can turn this off in Settings.</li>
+      </ul>
+      <p data-l10n-id="accessNot">It is not written to read your files, run other programs or send the contents or subjects of your emails anywhere. The permission itself would allow more than that, so only install copies from a source you trust.</p>
+
+    <h2 class="section-heading" data-l10n-id="tabLegal">Legal Read Me</h2>
+    <aside class="disclaimer">
+      <strong data-l10n-id="disclaimerTitle">A sender picture does not mean an email is safe</strong>
+      <p data-l10n-id="disclaimerBody">At best, it means the email came from the domain shown in the address. A scammer can use a look-alike address (such as yourbank-secure.com) or a hacked account and still get a picture.</p>
+      <p data-l10n-id="disclaimerShort">In short, the check catches someone faking another company's address. It can't tell whether whoever really owns an address is honest.</p>
+      <p><strong data-l10n-id="disclaimerDuty">As always, it is your responsibility to check that a sender is safe before you click a link, open a file or reply.</strong></p>
+      <p data-l10n-id="disclaimerLegal">This add-on is provided as is, without warranty, and to the extent the law allows, the developer accepts no liability for any loss or damage arising from its use.</p>
+    </aside>
   </main>
   <script src="options.js" type="module"></script>
 </body>
