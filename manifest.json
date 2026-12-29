@@ -1,15 +1,15 @@
 {
   "manifest_version": 2,
   "name": "__MSG_extensionName__",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "__MSG_extensionDescription__",
   "author": "tayvee-create",
   "icons": {
-    "128": "images/icon.svg",
-    "96": "images/icon.svg",
-    "64": "images/icon.svg",
-    "32": "images/icon.svg",
-    "16": "images/icon.svg"
+    "128": "images/icon-128.png",
+    "96": "images/icon-96.png",
+    "64": "images/icon-64.png",
+    "32": "images/icon-32.png",
+    "16": "images/icon-16.png"
   },
   "background": {
     "scripts": [
