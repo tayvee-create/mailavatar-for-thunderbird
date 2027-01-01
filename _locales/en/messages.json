@@ -459,9 +459,30 @@
     "message": "Stay offline"
   },
   "welcomeDoneYes": {
-    "message": "Saved. MailAvatar will get images from the internet. You can close this tab."
+    "message": "Saved. MailAvatar will get images from the internet."
   },
   "welcomeDoneNo": {
-    "message": "Saved. MailAvatar will stay offline. You can close this tab."
+    "message": "Saved. MailAvatar will stay offline."
+  },
+  "welcomeNextTitle": {
+    "message": "How to use MailAvatar"
+  },
+  "welcomeNextImages": {
+    "message": "An image beside an email is the sender's photo or company logo. First letters mean there was no image to show."
+  },
+  "welcomeNextTriangle": {
+    "message": "A red triangle means take care with that email."
+  },
+  "welcomeNextTry": {
+    "message": "Try it now: go to your Inbox, right-click an email and choose \"Why this badge?\"."
+  },
+  "welcomeNextSafety": {
+    "message": "A sender image does not mean an email is safe. Always check before you click a link, open a file or reply."
+  },
+  "welcomeSettings": {
+    "message": "Open settings"
+  },
+  "welcomeHelp": {
+    "message": "Get help"
   }
 }

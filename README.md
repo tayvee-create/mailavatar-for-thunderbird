@@ -53,7 +53,7 @@ See [SECURITY.md](SECURITY.md).
 1. Build the file (on a Mac or Linux):
 
    ```
-   mkdir -p dist && zip -r dist/mailavatar-0.7.4.xpi manifest.json background.js api src providers settings libs images _locales choose why welcome LICENSE NOTICE
+   mkdir -p dist && zip -r dist/mailavatar-0.7.5.xpi manifest.json background.js api src providers settings libs images _locales choose why welcome LICENSE NOTICE
    ```
 
 2. In Thunderbird: **Add-ons and Themes**, cog menu, **Install Add-on From File…**.

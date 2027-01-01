@@ -1,3 +1,7 @@
+## MailAvatar for Thunderbird 0.7.5
+
+The welcome page now shows how to use the add-on, a safety warning, and buttons for settings and help.
+
 ## MailAvatar for Thunderbird 0.7.0
 
 Asks before looking anything up online, and stays offline until you agree. Includes the new icon.

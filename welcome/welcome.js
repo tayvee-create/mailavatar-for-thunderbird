@@ -16,6 +16,13 @@ for (const id of [
   "welcomeOffline",
   "welcomeYes",
   "welcomeNo",
+  "welcomeNextTitle",
+  "welcomeNextImages",
+  "welcomeNextTriangle",
+  "welcomeNextTry",
+  "welcomeNextSafety",
+  "welcomeSettings",
+  "welcomeHelp",
 ]) {
   element(id).textContent = message(id);
 }
@@ -25,6 +32,7 @@ async function choose(mode, confirmation) {
   await browser.runtime.sendMessage({ action: "refreshSettings" });
   await browser.runtime.sendMessage({ action: "displayInboxList" });
   element("welcomeDone").textContent = message(confirmation);
+  element("next").hidden = false;
 }
 
 element("welcomeYes").addEventListener("click", () =>
@@ -32,4 +40,12 @@ element("welcomeYes").addEventListener("click", () =>
 );
 element("welcomeNo").addEventListener("click", () =>
   choose(PrivacyMode.STRICT, "welcomeDoneNo"),
+);
+element("welcomeSettings").addEventListener("click", () =>
+  browser.runtime.openOptionsPage(),
+);
+element("welcomeHelp").addEventListener("click", () =>
+  browser.windows.openDefaultBrowser(
+    "https://github.com/tayvee-create/mailavatar-for-thunderbird",
+  ),
 );
