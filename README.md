@@ -58,11 +58,11 @@ See [SECURITY.md](SECURITY.md).
 
 2. In Thunderbird: **Add-ons and Themes**, cog menu, **Install Add-on From File…**.
 
-Turn off Auto Profile Image first if you have it.
+Turn off Auto Profile Picture first if you have it.
 
 ## Credits and licence
 
 MailAvatar is a modified version of
-[Auto Profile Image](https://codeberg.org/noam-sc/auto-profile-image) 2.6.0 by Noam Schmitt
+[Auto Profile Picture](https://codeberg.org/noam-sc/auto-profile-picture) 2.6.0 by Noam Schmitt
 and contributors. It is licensed under the Mozilla Public License 2.0: see [LICENSE](LICENSE)
 and [NOTICE](NOTICE).
