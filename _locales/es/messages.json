@@ -60,7 +60,7 @@
     "description": "Marcador de posición para el campo de entrada de correo electrónico."
   },
   "fetchButtonLabel": {
-    "message": "Mostrar",
+    "message": "Show Image",
     "description": "Etiqueta para el botón de obtener."
   },
   "noIcons": {
@@ -250,16 +250,16 @@
     "message": "Honest logos"
   },
   "honestLogosLabel": {
-    "message": "Show a picture only when the sender checks out"
+    "message": "Only show an image when the sender passes the check"
   },
   "honestLogosHelp": {
-    "message": "A red triangle means your mail provider could not confirm it came from that domain, so take care. Initials mean there was no result."
+    "message": "Your email company checks who really sent each email. A red triangle means the check failed, so be careful. First letters mean there was no answer."
   },
   "disclaimerTitle": {
-    "message": "A sender picture does not mean an email is safe"
+    "message": "A sender image does not mean an email is safe"
   },
   "disclaimerBody": {
-    "message": "At best, it means the email came from the domain shown in the address. A scammer can use a look-alike address (such as yourbank-secure.com) or a hacked account and still get a picture."
+    "message": "At best, it means the email came from the domain shown in the address. A scammer can use a look-alike address (such as yourbank-secure.com) or a hacked account and still get an image."
   },
   "disclaimerDuty": {
     "message": "As always, it is your responsibility to check that a sender is safe before you click a link, open a file or reply."
@@ -280,25 +280,25 @@
     "message": "Why full access?"
   },
   "accessWhy": {
-    "message": "MailAvatar needs full, unrestricted access because Thunderbird has no ordinary way for an add-on to draw pictures in the message list or beside the sender's name. It has to reach into Thunderbird itself, and Thunderbird shows this warning for any add-on that does. The permission cannot be made narrower."
+    "message": "To put images next to your emails, MailAvatar has to work deep inside Thunderbird. When an add-on does that, Thunderbird warns you that it has full access. There isn't a smaller kind of permission for this job."
   },
   "accessUseTitle": {
-    "message": "What it does with its access"
+    "message": "What it does with that access"
   },
   "accessUseDraw": {
-    "message": "Sees which messages are on screen and draws pictures beside them."
+    "message": "Sees which emails are on your screen and puts images next to them."
   },
   "accessUseMail": {
-    "message": "Reads who sent a message and your mail provider's sender check and, for an email you open, its links and attachment names."
+    "message": "Reads who sent each email and whether they passed the check. When you open an email, it also looks at its links and the names of its files."
   },
   "accessUseContacts": {
-    "message": "Uses photos from your address book, spots when someone uses a contact's name, and can add a photo when you save a contact."
+    "message": "Uses photos from your address book, notices when someone uses a friend's name, and can add a photo when you save a contact."
   },
   "accessUseOnline": {
-    "message": "Looks up pictures online, which tells those services the sender's domain or a scrambled form of their address. You can turn this off in Settings."
+    "message": "If you say yes, gets images from the internet. This tells other companies the sender's website name or a scrambled copy of their email address. You can change your mind in Settings."
   },
   "accessNot": {
-    "message": "It is not written to read your files, run other programs or send the contents or subjects of your emails anywhere. The permission itself would allow more than that, so only install copies from a source you trust."
+    "message": "MailAvatar isn't made to read your other files, run other programs, or send what your emails say to anyone. But full access would let an add-on do those things, so only install it from a place you trust."
   },
   "menuWhy": {
     "message": "Why this badge?"
@@ -316,13 +316,13 @@
     "message": "Red triangle: something about this email needs care. See below."
   },
   "whyInitials": {
-    "message": "Initials: there is nothing reliable to base a picture on."
+    "message": "Initials: there is nothing reliable to base an image on."
   },
   "whyPicture": {
-    "message": "The picture found for this sender, or initials if none was found."
+    "message": "The image found for this sender, or initials if none was found."
   },
   "whyChosen": {
-    "message": "The picture you chose for this sender."
+    "message": "The image you chose for this sender."
   },
   "whyPass": {
     "message": "Sender check passed: your mail provider confirmed the domain in the address. This does not mean the sender is honest."
@@ -352,16 +352,16 @@
     "message": "\"$1\" is in your address book, but with a different address. They may have a new one: check with them another way."
   },
   "nameWarningsLabel": {
-    "message": "Warn when the name doesn't match the address"
+    "message": "Warn me when the name and address don't match"
   },
   "nameWarningsHelp": {
-    "message": "A red triangle means the name claims to be someone the address may not be. Right-click a message and choose \"Why this badge?\" to see why. It only spots some cases, and can be wrong."
+    "message": "A red triangle means the sender might not be who their name says. Right-click the email and choose \"Why this badge?\" to find out more. It doesn't catch every trick, and it can be wrong."
   },
   "contentWarningsLabel": {
-    "message": "Warn about misleading links and risky attachments"
+    "message": "Warn me about sneaky links and risky files"
   },
   "contentWarningsHelp": {
-    "message": "For the opened email only. A red triangle means a link reads as one website but goes to another, or an attachment could run code. Nothing is visited or opened. Genuine newsletters can set it off."
+    "message": "This checks the email you have open. A red triangle means a link says it goes to one website but really goes to another, or a file could run a program. Nothing is clicked or opened. Some real newsletters set it off too."
   },
   "whyLink": {
     "message": "A link reads as $1 but goes to $2."
@@ -373,21 +373,54 @@
     "message": "What the red triangle means"
   },
   "triangleIntro": {
-    "message": "Take care with this email. MailAvatar found at least one of these:"
+    "message": "Be careful with this email. MailAvatar spotted at least one of these:"
   },
   "triangleCheck": {
-    "message": "Your mail provider could not confirm it came from the domain in the address."
+    "message": "Your email company couldn't check that it really came from that address's website name."
   },
   "triangleName": {
-    "message": "The sender's name claims to be an address, organisation or contact that the address does not match."
+    "message": "The sender's name doesn't match their email address."
   },
   "triangleLink": {
-    "message": "A link reads as one website but goes to another (opened emails only)."
+    "message": "A link says it goes to one website but really goes to another. (Only checked when you open the email.)"
   },
   "triangleFile": {
-    "message": "An attachment is a type that can run code (opened emails only)."
+    "message": "An attached file could run a program on your computer. (Only checked when you open the email.)"
   },
   "triangleMore": {
-    "message": "Right-click the message and choose \"Why this badge?\" to see which. It can be wrong, and no triangle does not mean an email is safe."
+    "message": "Right-click the email and choose \"Why this badge?\" to see which one. The triangle can be wrong. No triangle doesn't mean an email is safe."
+  },
+  "welcomeTitle": {
+    "message": "Can MailAvatar get images, sender avatars and company logos from the internet?"
+  },
+  "welcomeIntro": {
+    "message": "To find a sender's image or logo, MailAvatar can ask other companies:"
+  },
+  "welcomeSendsDomain": {
+    "message": "Cloudflare and DuckDuckGo are told the sender's website name (the part of the email address after @)."
+  },
+  "welcomeSendsHash": {
+    "message": "Gravatar gets a scrambled copy of the sender's email address. It's called a SHA-256 hash."
+  },
+  "welcomeSendsLogo": {
+    "message": "If a company shares its logo, MailAvatar gets it from a computer that company chose."
+  },
+  "welcomeNever": {
+    "message": "What your emails say, their titles and your own address are never sent. As with any website, each of these can see your computer's internet (IP) address."
+  },
+  "welcomeOffline": {
+    "message": "If you stay offline, you still see address book photos, coloured first letters and the warnings. If you change your mind, you can change this later in MailAvatar's settings, under Privacy."
+  },
+  "welcomeYes": {
+    "message": "Yes, get images"
+  },
+  "welcomeNo": {
+    "message": "Stay offline"
+  },
+  "welcomeDoneYes": {
+    "message": "Saved. MailAvatar will get images from the internet. You can close this tab."
+  },
+  "welcomeDoneNo": {
+    "message": "Saved. MailAvatar will stay offline. You can close this tab."
   }
 }

@@ -164,7 +164,7 @@ let providerState = [];
  * rendering depends on it.
  * @type {string}
  */
-let privacyModeState = PrivacyMode.OFF;
+let privacyModeState = PrivacyMode.STRICT;
 
 /**
  * Persists the current chain and tells the background to pick it up.

@@ -55,6 +55,10 @@ class SettingsManager {
    * @returns {Promise<string>} A PrivacyMode value.
    */
   async getPrivacyMode() {
+    // Nothing goes online until the user has chosen that it may.
+    if ((await this.getSetting("onlineConsent")) !== true) {
+      return PrivacyMode.STRICT;
+    }
     const mode = await this.getSetting("privacyMode");
     return Object.values(PrivacyMode).includes(mode)
       ? mode
@@ -63,6 +67,7 @@ class SettingsManager {
 
   async setPrivacyMode(value) {
     await this.setSetting("privacyMode", value);
+    await this.setSetting("onlineConsent", value !== PrivacyMode.STRICT);
   }
 
   /**

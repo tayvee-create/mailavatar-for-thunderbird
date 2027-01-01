@@ -15,3 +15,4 @@ dist/
 practice/
 .DS_Store
 Gemini/
+!screenshots/*.png

@@ -238,7 +238,12 @@ export default class ProfilePictureFetcher {
    * @param {string} iconDomain Domain associated with the icon
    */
   async saveNotFoundToCache(iconDomain) {
-    if (this.disableCache || this.lookupFailed) {
+    // A miss while sources were held back says nothing about the sender.
+    if (
+      this.disableCache ||
+      this.lookupFailed ||
+      this.privacyMode !== PrivacyMode.OFF
+    ) {
       return;
     }
     const notFoundObject = {
@@ -414,7 +419,11 @@ export default class ProfilePictureFetcher {
    * @param {string} key Domain or address the miss is stored under
    */
   saveNotFound(key) {
-    if (this.disableCache || this.lookupFailed) {
+    if (
+      this.disableCache ||
+      this.lookupFailed ||
+      this.privacyMode !== PrivacyMode.OFF
+    ) {
       return;
     }
     this.cache.setProperty(`ICON_${key}`, { type: "notFound", ts: Date.now() });

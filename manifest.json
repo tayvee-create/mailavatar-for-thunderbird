@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "__MSG_extensionName__",
-  "version": "0.6.2",
+  "version": "0.7.4",
   "description": "__MSG_extensionDescription__",
   "author": "tayvee-create",
   "icons": {
@@ -24,6 +24,7 @@
     "storage",
     "addressBooks",
     "menus",
+    "sensitiveDataUpload",
     "<all_urls>"
   ],
   "experiment_apis": {

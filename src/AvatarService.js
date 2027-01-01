@@ -161,7 +161,7 @@ export default class AvatarService {
         this.privacyMode = await this.settingsManager.getPrivacyMode();
       } catch (error) {
         console.error("Error loading privacy mode, using default", error);
-        this.privacyMode = defaultSettings.privacyMode;
+        this.privacyMode = "strict";
       }
     }
     return this.privacyMode;

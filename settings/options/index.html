@@ -11,7 +11,7 @@
   <main class="page">
     <header class="page-header">
       <h1 class="page-title" data-l10n-id="extensionName">MailAvatar for Thunderbird</h1>
-      <p class="page-intro" data-l10n-id="settingsIntro">Show a picture for the people who write to you, taken from their address book entry or their organisation's logo.</p>
+      <p class="page-intro" data-l10n-id="settingsIntro">See who is writing to you, with a photo, a logo or their first letters. It also warns you when you should be careful.</p>
     </header>
 
     <h2 class="section-heading" data-l10n-id="tabSettings">Settings</h2>
@@ -23,33 +23,33 @@
       </svg>
       <div>
         <strong data-l10n-id="triangleTitle">What the red triangle means</strong>
-        <p data-l10n-id="triangleIntro">Take care with this email. MailAvatar found at least one of these:</p>
+        <p data-l10n-id="triangleIntro">Be careful with this email. MailAvatar spotted at least one of these:</p>
         <ul>
-            <li data-l10n-id="triangleCheck">Your mail provider could not confirm it came from the domain in the address.</li>
-            <li data-l10n-id="triangleName">The sender's name claims to be an address, organisation or contact that the address does not match.</li>
-            <li data-l10n-id="triangleLink">A link reads as one website but goes to another (opened emails only).</li>
-            <li data-l10n-id="triangleFile">An attachment is a type that can run code (opened emails only).</li>
+            <li data-l10n-id="triangleCheck">Your email company couldn't check that it really came from that address's website name.</li>
+            <li data-l10n-id="triangleName">The sender's name doesn't match their email address.</li>
+            <li data-l10n-id="triangleLink">A link says it goes to one website but really goes to another. (Only checked when you open the email.)</li>
+            <li data-l10n-id="triangleFile">An attached file could run a program on your computer. (Only checked when you open the email.)</li>
         </ul>
-        <p data-l10n-id="triangleMore">Right-click the message and choose "Why this badge?" to see which. It can be wrong, and no triangle does not mean an email is safe.</p>
+        <p data-l10n-id="triangleMore">Right-click the email and choose "Why this badge?" to see which one. The triangle can be wrong. No triangle doesn't mean an email is safe.</p>
       </div>
     </section>
     <section class="group" id="inbox">
-      <h2 class="group-title" data-l10n-id="appearanceHeader">Where pictures appear</h2>
+      <h2 class="group-title" data-l10n-id="appearanceHeader">Where you see images</h2>
 
       <div class="setting">
         <label class="setting-control">
           <input name="contactsIntegration" id="contactsIntegration" type="checkbox" role="switch" />
-          <span data-l10n-id="contactsIntegrationLabel">Auto add profile picture when saving a contact</span>
+          <span data-l10n-id="contactsIntegrationLabel">Add an image when you save a new contact</span>
         </label>
       </div>
 
       <div class="setting">
         <label class="setting-control">
           <input name="inboxList" id="inboxList" type="checkbox" role="switch" />
-          <span data-l10n-id="inboxListLabel">Enable pictures in inbox list (Experimental)</span>
+          <span data-l10n-id="inboxListLabel">Show images in your list of emails</span>
         </label>
-        <p class="setting-help" data-l10n-id="inboxListDescription">Enable this option to show profile pictures in the inbox list.</p>
-        <p class="setting-help setting-note" data-l10n-id="inboxListExperimentalNote">This feature reaches into parts of Thunderbird that can change between releases. If the message list misbehaves, turn it off and report the problem.</p>
+        <p class="setting-help" data-l10n-id="inboxListDescription">Puts an image next to each email in the list.</p>
+        <p class="setting-help setting-note" data-l10n-id="inboxListExperimentalNote">This part is still being tried out. A new version of Thunderbird could break it. If your list of emails looks wrong, turn this off and tell us.</p>
       </div>
     </section>
 
@@ -58,35 +58,35 @@
       <div class="setting">
         <label class="setting-control">
           <input id="honestLogos" type="checkbox" role="switch" />
-          <span data-l10n-id="honestLogosLabel">Show a picture only when the sender checks out</span>
+          <span data-l10n-id="honestLogosLabel">Only show an image when the sender passes the check</span>
         </label>
-        <p class="setting-help" data-l10n-id="honestLogosHelp">A red triangle means your mail provider could not confirm it came from that domain, so take care. Initials mean there was no result. A picture does not mean an email is safe.</p>
+        <p class="setting-help" data-l10n-id="honestLogosHelp">Your email company checks who really sent each email. A red triangle means the check failed, so be careful. First letters mean there was no answer.</p>
       </div>
       <div class="setting">
         <label class="setting-control">
           <input id="nameWarnings" type="checkbox" role="switch" />
-          <span data-l10n-id="nameWarningsLabel">Warn when the name doesn't match the address</span>
+          <span data-l10n-id="nameWarningsLabel">Warn me when the name and address don't match</span>
         </label>
-        <p class="setting-help" data-l10n-id="nameWarningsHelp">A red triangle means the name claims to be someone the address may not be. Right-click a message and choose "Why this badge?" to see why. It only spots some cases, and can be wrong.</p>
+        <p class="setting-help" data-l10n-id="nameWarningsHelp">A red triangle means the sender might not be who their name says. Right-click the email and choose "Why this badge?" to find out more. It doesn't catch every trick, and it can be wrong.</p>
       </div>
       <div class="setting">
         <label class="setting-control">
           <input id="contentWarnings" type="checkbox" role="switch" />
-          <span data-l10n-id="contentWarningsLabel">Warn about misleading links and risky attachments</span>
+          <span data-l10n-id="contentWarningsLabel">Warn me about sneaky links and risky files</span>
         </label>
-        <p class="setting-help" data-l10n-id="contentWarningsHelp">For the opened email only. A red triangle means a link reads as one website but goes to another, or an attachment could run code. Nothing is visited or opened. Genuine newsletters can set it off.</p>
+        <p class="setting-help" data-l10n-id="contentWarningsHelp">This checks the email you have open. A red triangle means a link says it goes to one website but really goes to another, or a file could run a program. Nothing is clicked or opened. Some real newsletters set it off too.</p>
       </div>
     </section>
 
     <section class="group" id="appearance">
-      <h2 class="group-title" data-l10n-id="appearanceStyleHeader">Appearance</h2>
+      <h2 class="group-title" data-l10n-id="appearanceStyleHeader">How images look</h2>
 
       <div class="setting">
         <div class="setting-row">
-          <label class="setting-name" for="avatarShape" data-l10n-id="avatarShapeLabel">Picture shape</label>
+          <label class="setting-name" for="avatarShape" data-l10n-id="avatarShapeLabel">Image shape</label>
           <select id="avatarShape" name="avatarShape" class="setting-input">
             <option value="circle" data-l10n-id="avatarShapeCircle">Circle</option>
-            <option value="rounded" data-l10n-id="avatarShapeRounded">Rounded square</option>
+            <option value="rounded" data-l10n-id="avatarShapeRounded">Square with round corners</option>
             <option value="square" data-l10n-id="avatarShapeSquare">Square</option>
           </select>
         </div>
@@ -94,13 +94,13 @@
 
       <div class="setting">
         <div class="setting-row">
-          <label class="setting-name" for="initialsColor" data-l10n-id="initialsColorLabel">Colour for initials</label>
+          <label class="setting-name" for="initialsColor" data-l10n-id="initialsColorLabel">Colour behind first letters</label>
           <select id="initialsColor" name="initialsColor" class="setting-input">
-            <option value="auto" data-l10n-id="initialsColorAuto">One per sender</option>
-            <option value="neutral" data-l10n-id="initialsColorNeutral">Same grey for everyone</option>
+            <option value="auto" data-l10n-id="initialsColorAuto">A colour for each person</option>
+            <option value="neutral" data-l10n-id="initialsColorNeutral">Grey for everyone</option>
           </select>
         </div>
-        <p class="setting-help" data-l10n-id="initialsColorHelp">Initials are shown when no picture is found. A colour per sender makes them easier to tell apart; one grey keeps a long list calmer.</p>
+        <p class="setting-help" data-l10n-id="initialsColorHelp">When there is no image, you see the sender's first letters. Different colours help you tell people apart. Grey looks calmer.</p>
       </div>
     </section>
 
@@ -109,11 +109,11 @@
 
       <div class="setting">
         <div class="setting-row">
-          <label class="setting-name" for="privacyMode" data-l10n-id="privacyModeLabel">Look up pictures online</label>
+          <label class="setting-name" for="privacyMode" data-l10n-id="privacyModeLabel">Get images from the internet</label>
           <select id="privacyMode" name="privacyMode" class="setting-input">
-            <option value="off" data-l10n-id="privacyModeOff">Use every enabled source</option>
-            <option value="balanced" data-l10n-id="privacyModeBalanced">Only the sender's own DNS records</option>
-            <option value="strict" data-l10n-id="privacyModeStrict">Never — offline only</option>
+            <option value="off" data-l10n-id="privacyModeOff">Yes, from all the places turned on</option>
+            <option value="balanced" data-l10n-id="privacyModeBalanced">Only logos from the sender's company</option>
+            <option value="strict" data-l10n-id="privacyModeStrict">No, stay offline</option>
           </select>
         </div>
         <p class="setting-help" id="privacyModeHint"></p>
@@ -121,20 +121,20 @@
     </section>
 
     <section class="group" id="providers">
-      <h2 class="group-title" data-l10n-id="providersHeader">Picture sources</h2>
-      <p class="group-intro" data-l10n-id="providersDescription">Sources are tried from top to bottom, and the first picture found is used. Turning off sources you don't need makes lookups faster.</p>
+      <h2 class="group-title" data-l10n-id="providersHeader">Where images come from</h2>
+      <p class="group-intro" data-l10n-id="providersDescription">MailAvatar tries these from top to bottom and uses the first image it finds. Turn off the ones you don't want.</p>
       <ul id="providerList" class="provider-list"></ul>
     </section>
 
     <section class="group" id="overrides">
-      <h2 class="group-title" data-l10n-id="overridesHeader">Rules for specific senders</h2>
-      <p class="group-intro" data-l10n-id="overridesDescription">Override what is shown for one address or a whole domain. A rule for an address wins over a rule for its domain.</p>
+      <h2 class="group-title" data-l10n-id="overridesHeader">Your own rules</h2>
+      <p class="group-intro" data-l10n-id="overridesDescription">Choose what you see for one person, or for everyone at one company. A rule for a person beats a rule for their company.</p>
       <ul id="overrideList" class="override-list"></ul>
       <div class="override-add">
         <input type="text" id="overrideMatch" placeholder="example.com or name@example.com" data-l10n-attr-placeholder="overrideMatchPlaceholder" />
         <select id="overrideMode">
-          <option value="hide" data-l10n-id="overrideModeHide">Show initials</option>
-          <option value="url" data-l10n-id="overrideModeUrl">Use this picture</option>
+          <option value="hide" data-l10n-id="overrideModeHide">Show first letters</option>
+          <option value="url" data-l10n-id="overrideModeUrl">Show this image</option>
         </select>
         <input type="url" id="overrideUrl" placeholder="https://example.com/logo.png" data-l10n-attr-placeholder="overrideUrlPlaceholder" hidden />
         <button type="button" id="overrideAdd" data-l10n-id="overrideAddButton">Add rule</button>
@@ -143,65 +143,65 @@
     </section>
 
     <section class="group" id="cache">
-      <h2 class="group-title" data-l10n-id="savedPicturesHeader">Saved pictures</h2>
+      <h2 class="group-title" data-l10n-id="savedPicturesHeader">Saved images</h2>
       <div class="setting-row">
-        <span class="setting-name"><span data-l10n-id="cacheSizeLabel">Size:</span> <span id="cacheSize"></span></span>
-        <button id="clearCache" class="secondary" data-l10n-id="clearCacheButton">Clear Cache</button>
+        <span class="setting-name"><span data-l10n-id="cacheSizeLabel">Space used:</span> <span id="cacheSize"></span></span>
+        <button id="clearCache" class="secondary" data-l10n-id="clearCacheButton">Delete saved images</button>
       </div>
 
       <div class="setting">
         <div class="setting-row">
-          <label class="setting-name" for="cacheRefreshFound" data-l10n-id="cacheRefreshFoundLabel">Look up a saved picture again after</label>
+          <label class="setting-name" for="cacheRefreshFound" data-l10n-id="cacheRefreshFoundLabel">Check for a newer image after</label>
           <select id="cacheRefreshFound" name="cacheRefreshFound" class="setting-input">
-            <option value="7" data-l10n-id="cacheInterval7Days">7 days</option>
-            <option value="14" data-l10n-id="cacheInterval14Days">14 days</option>
-            <option value="30" data-l10n-id="cacheInterval30Days">30 days</option>
-            <option value="90" data-l10n-id="cacheInterval90Days">90 days</option>
+            <option value="7" data-l10n-id="cacheInterval7Days">1 week</option>
+            <option value="14" data-l10n-id="cacheInterval14Days">2 weeks</option>
+            <option value="30" data-l10n-id="cacheInterval30Days">1 month</option>
+            <option value="90" data-l10n-id="cacheInterval90Days">3 months</option>
             <option value="0" data-l10n-id="cacheIntervalNever">Never</option>
           </select>
         </div>
-        <p class="setting-help" data-l10n-id="cacheRefreshFoundHelp">Picks up logo changes and newly published BIMI records. Longer means fewer lookups.</p>
+        <p class="setting-help" data-l10n-id="cacheRefreshFoundHelp">Companies and people change their images. A longer wait means MailAvatar asks less often.</p>
       </div>
 
       <div class="setting">
         <div class="setting-row">
-          <label class="setting-name" for="cacheRefreshNotFound" data-l10n-id="cacheRefreshNotFoundLabel">Retry addresses with no picture after</label>
+          <label class="setting-name" for="cacheRefreshNotFound" data-l10n-id="cacheRefreshNotFoundLabel">If there was no image, try again after</label>
           <select id="cacheRefreshNotFound" name="cacheRefreshNotFound" class="setting-input">
             <option value="1" data-l10n-id="cacheInterval1Day">1 day</option>
-            <option value="7" data-l10n-id="cacheInterval7Days">7 days</option>
-            <option value="30" data-l10n-id="cacheInterval30Days">30 days</option>
+            <option value="7" data-l10n-id="cacheInterval7Days">1 week</option>
+            <option value="30" data-l10n-id="cacheInterval30Days">1 month</option>
             <option value="0" data-l10n-id="cacheIntervalNever">Never</option>
           </select>
         </div>
-        <p class="setting-help" data-l10n-id="cacheRefreshNotFoundHelp">Most addresses that have no picture never get one, so retrying often costs requests without finding anything.</p>
+        <p class="setting-help" data-l10n-id="cacheRefreshNotFoundHelp">Most senders with no image never get one, so there's no need to try often.</p>
       </div>
     </section>
 
     <section class="group" id="test">
-      <h2 class="group-title" data-l10n-id="testHeader">Check a profile picture</h2>
-      <p class="group-intro" data-l10n-id="testDescription">See which picture an address resolves to with your current settings.</p>
+      <h2 class="group-title" data-l10n-id="testHeader">Try an email address</h2>
+      <p class="group-intro" data-l10n-id="testDescription">Type an address to see which image it gets.</p>
       <fieldset role="group">
         <input name="email" type="email" placeholder="Email you want to test" autocomplete="email" id="email" required data-l10n-attr-placeholder="emailInputPlaceholder" />
-        <button id="fetchButton" data-l10n-id="fetchButtonLabel">Show</button>
+        <button id="fetchButton" data-l10n-id="fetchButtonLabel">Show Image</button>
       </fieldset>
       <article style="display:none" id="profilePicture" aria-busy="false"></article>
     </section>
 
     <h2 class="section-heading" data-l10n-id="accessTitle">Why full access?</h2>
-      <p data-l10n-id="accessWhy">MailAvatar needs full, unrestricted access because Thunderbird has no ordinary way for an add-on to draw pictures in the message list or beside the sender's name. It has to reach into Thunderbird itself, and Thunderbird shows this warning for any add-on that does. The permission cannot be made narrower.</p>
-      <h3><strong data-l10n-id="accessUseTitle">What it does with its access</strong></h3>
+      <p data-l10n-id="accessWhy">To put images next to your emails, MailAvatar has to work deep inside Thunderbird. When an add-on does that, Thunderbird warns you that it has full access. There isn't a smaller kind of permission for this job.</p>
+      <h3><strong data-l10n-id="accessUseTitle">What it does with that access</strong></h3>
       <ul>
-        <li data-l10n-id="accessUseDraw">Sees which messages are on screen and draws pictures beside them.</li>
-        <li data-l10n-id="accessUseMail">Reads who sent a message and your mail provider's sender check and, for an email you open, its links and attachment names.</li>
-        <li data-l10n-id="accessUseContacts">Uses photos from your address book, spots when someone uses a contact's name, and can add a photo when you save a contact.</li>
-        <li data-l10n-id="accessUseOnline">Looks up pictures online, which tells those services the sender's domain or a scrambled form of their address. You can turn this off in Settings.</li>
+        <li data-l10n-id="accessUseDraw">Sees which emails are on your screen and puts images next to them.</li>
+        <li data-l10n-id="accessUseMail">Reads who sent each email and whether they passed the check. When you open an email, it also looks at its links and the names of its files.</li>
+        <li data-l10n-id="accessUseContacts">Uses photos from your address book, notices when someone uses a friend's name, and can add a photo when you save a contact.</li>
+        <li data-l10n-id="accessUseOnline">If you say yes, gets images from the internet. This tells other companies the sender's website name or a scrambled copy of their email address. You can change your mind in Settings.</li>
       </ul>
-      <p data-l10n-id="accessNot">It is not written to read your files, run other programs or send the contents or subjects of your emails anywhere. The permission itself would allow more than that, so only install copies from a source you trust.</p>
+      <p data-l10n-id="accessNot">MailAvatar isn't made to read your other files, run other programs, or send what your emails say to anyone. But full access would let an add-on do those things, so only install it from a place you trust.</p>
 
     <h2 class="section-heading" data-l10n-id="tabLegal">Legal Read Me</h2>
     <aside class="disclaimer">
-      <strong data-l10n-id="disclaimerTitle">A sender picture does not mean an email is safe</strong>
-      <p data-l10n-id="disclaimerBody">At best, it means the email came from the domain shown in the address. A scammer can use a look-alike address (such as yourbank-secure.com) or a hacked account and still get a picture.</p>
+      <strong data-l10n-id="disclaimerTitle">A sender image does not mean an email is safe</strong>
+      <p data-l10n-id="disclaimerBody">At best, it means the email came from the domain shown in the address. A scammer can use a look-alike address (such as yourbank-secure.com) or a hacked account and still get an image.</p>
       <p data-l10n-id="disclaimerShort">In short, the check catches someone faking another company's address. It can't tell whether whoever really owns an address is honest.</p>
       <p><strong data-l10n-id="disclaimerDuty">As always, it is your responsibility to check that a sender is safe before you click a link, open a file or reply.</strong></p>
       <p data-l10n-id="disclaimerLegal">This add-on is provided as is, without warranty, and to the extent the law allows, the developer accepts no liability for any loss or damage arising from its use.</p>

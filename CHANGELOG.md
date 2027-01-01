@@ -1,3 +1,7 @@
+## MailAvatar for Thunderbird 0.7.0
+
+Asks before looking anything up online, and stays offline until you agree. Includes the new icon.
+
 ## MailAvatar for Thunderbird 0.6.1
 
 First public version, based on Auto Profile Picture 2.6.0. Adds the sender check, warnings for

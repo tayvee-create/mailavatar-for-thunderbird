@@ -53,6 +53,9 @@ const defaultSettings = {
   // Defaults to "off" so upgrading changes nobody's behaviour. A user who wants
   // the stricter modes opts in.
   privacyMode: "off",
+  // Until the user says yes, privacyMode is ignored and nothing goes online.
+  onlineConsent: false,
+  welcomeShown: false,
   domainOverrides: [],
   avatarShape: "circle",
   initialsColor: "auto",

@@ -8,6 +8,7 @@ import { headerBadge, withheld } from "./src/HeaderBadge.js";
 import NameCheck from "./src/NameCheck.js";
 import ContentCheck from "./src/ContentCheck.js";
 import SenderCheck from "./src/SenderCheck.js";
+import { showWelcomeOnce } from "./src/Welcome.js";
 import MailService from "./src/MailService.js";
 import MessagesService from "./src/MessagesService.js";
 
@@ -179,6 +180,7 @@ function initListeners() {
 }
 
 initListeners();
+showWelcomeOnce(settingsManager);
 initSenderMenu({ mailService, displayInboxList, ...checks });
 if (inboxListEnabled) {
   displayInboxList();

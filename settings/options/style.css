@@ -1313,3 +1313,34 @@ body {
 .triangle-key svg {
   flex-shrink: 0;
 }
+
+/* Both lists under "How images look" are the same width. */
+#appearance .setting-input {
+  width: 15rem;
+  max-width: 100%;
+}
+
+/* The address box and its button: one line, same height. */
+#test fieldset {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+#test fieldset input,
+#test fieldset button {
+  margin: 0;
+  border-radius: var(--pico-border-radius);
+  font-size: 0.875rem;
+}
+
+#test fieldset input {
+  flex: 1 1 auto;
+}
+
+#test fieldset button {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0 1rem;
+  white-space: nowrap;
+}
